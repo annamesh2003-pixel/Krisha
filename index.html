@@ -1,202 +1,108 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="КРЫША">
-  <title>КРЫША — Ресторан</title>
-  <style>
-    :root {
-      --bg: #121212;
-      --card: #1e1e1e;
-      --card2: #2a2a2a;
-      --text: #f5f5f5;
-      --muted: #9e9e9e;
-      --accent: #f59e0b;
-      --accent-dark: #b45309;
-      --green: #22c55e;
-      --red: #ef4444;
-      --blue: #3b82f6;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-    input, textarea { user-select: text; }
-    body {
-      margin: 0; padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text);
-      padding-bottom: 110px;
-    }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: #181818; padding: 10px 12px;
-      border-bottom: 1px solid #333;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .logo { font-weight: 800; font-size: 18px; color: var(--accent); letter-spacing: 1px; line-height: 1.1; }
-    .logo small { color: #fff; font-weight: 400; font-size: 11px; display: block; }
-    .top-btns { display: flex; gap: 6px; align-items: center; }
-    .btn {
-      background: var(--card2); color: var(--text); border: 1px solid #444;
-      padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-accent { background: var(--accent); color: #000; border-color: var(--accent); }
-    .btn-danger { background: var(--red); color: #fff; border-color: var(--red); }
-    .btn-green { background: var(--green); color: #000; border-color: var(--green); }
-    .sync-badge {
-      font-size: 11px; padding: 4px 8px; border-radius: 8px;
-      background: #2a2a2a; color: #f59e0b; border: 1px solid #444;
-      text-align: center; font-weight: 600;
-    }
-    .waiters-bar {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .waiters-bar::-webkit-scrollbar { display: none; }
-    .waiter-chip {
-      flex: 0 0 auto; padding: 7px 12px; border-radius: 20px;
-      background: var(--card2); border: 2px solid transparent;
-      font-size: 13px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .waiter-chip.active { border-color: var(--accent); background: #3a2a0a; color: var(--accent); }
-    .waiter-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    .waiter-hint { font-size: 10px; color: var(--muted); }
-
-    .filters { display: flex; gap: 8px; padding: 10px 12px 4px; align-items: center; }
-    .search {
-      flex: 1; background: var(--card); border: 1px solid #3a3a3a; color: #fff;
-      padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none;
-    }
-    .dept-tabs { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; }
-    .dept-tab {
-      flex: 0 0 auto; padding: 6px 14px; border-radius: 16px;
-      background: var(--card); border: 1px solid #3a3a3a; font-size: 13px;
-      color: #ddd; cursor: pointer;
-    }
-    .dept-tab.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
-
-    .menu-list { padding: 6px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .cat-title {
-      font-size: 13px; font-weight: 700; color: var(--accent);
-      text-transform: uppercase; margin: 12px 0 4px; letter-spacing: 0.5px;
-    }
-    .menu-item {
-      background: var(--card); border: 1px solid #2e2e2e; border-radius: 12px;
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
-      gap: 10px;
-    }
-    .menu-item:active { background: #2a2a2a; }
-    .item-info { flex: 1; }
-    .item-name { font-size: 14px; font-weight: 600; line-height: 1.25; }
-    .item-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .item-right { display: flex; align-items: center; gap: 8px; }
-    .item-price { font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
-    .add-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: var(--accent); color: #000; font-size: 22px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .badge-dept { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #333; color: #ccc; }
-    .badge-k { background: #1e3a5f; color: #93c5fd; }
-    .badge-b { background: #4a1e3a; color: #f9a8d4; }
-
-    .bottom-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      background: #181818; border-top: 1px solid #333;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .totals-mini { display: flex; flex-direction: column; font-size: 12px; }
-    .totals-mini strong { font-size: 16px; color: var(--accent); }
-    .cart-btn {
-      background: var(--accent); color: #000; border: none; border-radius: 12px;
-      padding: 12px 16px; font-weight: 800; font-size: 15px; cursor: pointer;
-    }
-
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100;
-      display: none; align-items: flex-end; justify-content: center;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #1e1e1e; width: 100%; max-width: 600px; max-height: 88vh;
-      border-radius: 20px 20px 0 0; display: flex; flex-direction: column; overflow: hidden;
-    }
-    .modal-header {
-      padding: 14px 16px; border-bottom: 1px solid #333;
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: 700; font-size: 16px;
-    }
-    .modal-body { padding: 12px 16px; overflow-y: auto; flex: 1; }
-    .modal-footer {
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      border-top: 1px solid #333; background: #181818;
-    }
-    .close-btn {
-      background: #333; color: #fff; border: none; border-radius: 8px;
-      padding: 6px 12px; font-size: 14px; cursor: pointer;
-    }
-
-    .cart-item {
-      background: var(--card2); border-radius: 10px; padding: 10px; margin-bottom: 8px;
-    }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: none;
-      background: #444; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    .comment-input {
-      width: 100%; margin-top: 6px; background: #151515; border: 1px solid #3a3a3a;
-      color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 12px;
-    }
-    .summary-box {
-      display: flex; justify-content: space-between; margin-top: 10px;
-      padding: 10px; background: #262626; border-radius: 10px; font-size: 14px;
-    }
-
-    .date-picker {
-      background: #2a2a2a; color: #fff; border: 1px solid #444;
-      padding: 8px; border-radius: 8px; font-size: 14px; width: 100%; margin-bottom: 10px;
-    }
-    .stat-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .stat-card {
-      background: var(--card2); padding: 10px; border-radius: 10px; text-align: center;
-    }
-    .stat-card small { display: block; color: var(--muted); font-size: 11px; }
-    .stat-card strong { font-size: 15px; color: var(--accent); }
-    .order-card {
-      background: var(--card2); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 13px;
-    }
-    .order-card .meta { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
-    .editor-item {
-      background: var(--card2); border-radius: 10px; padding: 8px; margin-bottom: 8px;
-      display: grid; grid-template-columns: 1fr 80px 70px 34px; gap: 6px; align-items: center;
-    }
-    .editor-item input, .editor-item select {
-      background: #151515; border: 1px solid #444; color: #fff;
-      padding: 6px; border-radius: 6px; font-size: 12px; width: 100%;
-    }
-    .tab-row { display: flex; gap: 6px; margin-bottom: 10px; }
-    .tab-btn {
-      flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #444;
-      background: #2a2a2a; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
-    .sync-box {
-      background: #262626; border: 1px solid #3a3a3a; border-radius: 10px;
-      padding: 10px; margin-bottom: 10px;
-    }
-    .sync-box input {
-      width: 100%; background: #151515; border: 1px solid #444; color: #fff;
-      padding: 8px; border-radius: 8px; font-size: 12px; margin-top: 6px; margin-bottom: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="КРЫША">
+<title>КРЫША — Ресторан</title>
+<style>
+:root{--bg:#121212;--card:#1e1e1e;--card2:#2a2a2a;--text:#f5f5f5;--muted:#9e9e9e;--accent:#f59e0b;--green:#22c55e;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+input,textarea{user-select:text}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:115px}
+header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;border-bottom:1px solid #333;display:flex;flex-direction:column;gap:6px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.logo{font-weight:800;font-size:17px;color:var(--accent);letter-spacing:1px;line-height:1.1}
+.logo small{color:#fff;font-weight:400;font-size:10px;display:block}
+.top-btns{display:flex;gap:6px}
+.btn{background:var(--card2);color:var(--text);border:1px solid #444;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:#000;border-color:var(--accent)}
+.btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-green{background:var(--green);color:#000;border-color:var(--green)}
+.sync-badge{font-size:11px;padding:3px 8px;border-radius:8px;background:#2a2a2a;color:var(--accent);border:1px solid #444;text-align:center;font-weight:600;cursor:pointer}
+.waiters-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.waiters-bar::-webkit-scrollbar{display:none}
+.waiter-chip{flex:0 0 auto;padding:6px 11px;border-radius:18px;background:var(--card2);border:2px solid transparent;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.waiter-chip.active{border-color:var(--accent);background:#3a2a0a;color:var(--accent)}
+.waiter-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.waiter-hint{font-size:10px;color:var(--muted)}
+.filters{display:flex;gap:8px;padding:8px 10px 4px}
+.search{flex:1;background:var(--card);border:1px solid #3a3a3a;color:#fff;padding:9px 12px;border-radius:10px;font-size:14px;outline:none}
+.dept-tabs{display:flex;gap:6px;padding:6px 10px 2px;overflow-x:auto;scrollbar-width:none}
+.dept-tabs::-webkit-scrollbar{display:none}
+.dept-tab{flex:0 0 auto;padding:6px 13px;border-radius:16px;background:var(--card);border:1px solid #3a3a3a;font-size:12px;color:#ddd;cursor:pointer}
+.dept-tab.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700}
+.cat-tabs{display:flex;gap:6px;padding:5px 10px 7px;overflow-x:auto;scrollbar-width:none}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{flex:0 0 auto;padding:5px 10px;border-radius:14px;background:#242424;border:1px solid #3a3a3a;font-size:11px;color:#ccc;cursor:pointer;white-space:nowrap}
+.cat-tab.active{background:#3a2a0a;color:var(--accent);border-color:var(--accent);font-weight:700}
+.menu-list{padding:4px 10px;display:flex;flex-direction:column;gap:6px}
+.cat-title{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;margin:12px 0 2px;letter-spacing:.4px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #2f2f2f;padding-bottom:4px}
+.cat-title .cat-count{font-size:10px;color:var(--muted);font-weight:500;margin-left:auto}
+.menu-item{background:var(--card);border:1px solid #2e2e2e;border-radius:11px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.menu-item:active{background:#2a2a2a}
+.item-info{flex:1}
+.item-name{font-size:13.5px;font-weight:600;line-height:1.25}
+.item-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.item-right{display:flex;align-items:center;gap:8px}
+.item-price{font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.add-btn{width:32px;height:32px;border-radius:50%;border:none;background:var(--accent);color:#000;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#181818;border-top:1px solid #333;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px}
+.totals-mini{display:flex;flex-direction:column;font-size:10.5px;line-height:1.25}
+.totals-mini strong{font-size:15px;color:var(--accent)}
+.cart-btn{background:var(--accent);color:#000;border:none;border-radius:11px;padding:11px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#1e1e1e;width:100%;max-width:600px;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.modal-header{padding:12px 14px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.modal-body{padding:10px 14px;overflow-y:auto;flex:1}
+.modal-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #333;background:#181818}
+.close-btn{background:#333;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:14px;cursor:pointer}
+.cart-item{background:var(--card2);border-radius:10px;padding:9px;margin-bottom:7px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty-ctrl{display:flex;align-items:center;gap:6px}
+.qty-btn{width:27px;height:27px;border-radius:7px;border:none;background:#444;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.comment-input{width:100%;margin-top:5px;background:#151515;border:1px solid #3a3a3a;color:#fff;border-radius:7px;padding:5px 8px;font-size:12px}
+.summary-box{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:8px;padding:9px;background:#262626;border-radius:10px;font-size:12.5px}
+.date-picker{background:#2a2a2a;color:#fff;border:1px solid #444;padding:8px;border-radius:8px;font-size:14px;width:100%;margin-bottom:8px}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+.stat-card{background:var(--card2);padding:7px 3px;border-radius:10px;text-align:center}
+.stat-card small{display:block;color:var(--muted);font-size:9.5px}
+.stat-card strong{font-size:12.5px;color:var(--accent)}
+.stat-card.paid strong{color:var(--green)}
+.stat-card.unpaid strong{color:var(--accent)}
+.stat-section-title{font-size:11px;color:var(--muted);margin:6px 0 4px;font-weight:600}
+.order-card{background:var(--card2);border-radius:10px;padding:9px;margin-bottom:7px;font-size:12.5px;border-left:4px solid transparent}
+.order-card.order-deleted{opacity:.7;border-left-color:var(--red);background:#261818}
+.order-card.order-unpaid{border-left-color:var(--accent);background:#221d12}
+.order-card.order-paid{border-left-color:var(--green);background:#15261a}
+.order-card.order-deleted .order-body-text{text-decoration:line-through;color:#aaa}
+.order-meta{color:var(--muted);font-size:11px;margin-bottom:4px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+.order-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.btn-mini{background:#383838;color:#fff;border:none;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer}
+.btn-mini-red{background:var(--red);color:#fff}
+.btn-mini-green{background:var(--green);color:#000}
+.badge-deleted{background:var(--red);color:#fff;font-size:10px;padding:2px 5px;border-radius:4px;font-weight:700}
+.badge-paid{background:var(--green);color:#000;font-size:10px;padding:2px 5px;border-radius:4px;font-weight:700}
+.badge-unpaid{background:var(--accent);color:#000;font-size:10px;padding:2px 5px;border-radius:4px;font-weight:700}
+.editor-cat-header{font-size:13px;font-weight:800;color:var(--accent);margin:12px 0 5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:3px;gap:6px}
+.editor-item{background:var(--card2);border-radius:9px;padding:7px;margin-bottom:7px;display:flex;flex-direction:column;gap:5px}
+.editor-row1{display:grid;grid-template-columns:1fr 72px 32px;gap:5px;align-items:center}
+.editor-row2{display:grid;grid-template-columns:74px 105px 1fr;gap:4px;align-items:center}
+.editor-item input,.editor-item select{background:#151515;border:1px solid #444;color:#fff;padding:5px;border-radius:6px;font-size:11.5px;width:100%}
+.add-form{background:#262626;border:1px solid #3a3a3a;border-radius:10px;padding:9px;margin-bottom:9px;display:flex;flex-direction:column;gap:6px}
+.add-form-row{display:flex;gap:5px}
+.add-form input,.add-form select{background:#151515;border:1px solid #444;color:#fff;padding:7px;border-radius:7px;font-size:12px;width:100%}
+.tab-row{display:flex;gap:5px;margin-bottom:9px}
+.tab-btn{flex:1;padding:7px;border-radius:8px;border:1px solid #444;background:#2a2a2a;color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.tab-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.sync-box{background:#262626;border:1px solid #3a3a3a;border-radius:10px;padding:9px;margin-bottom:9px}
+.sync-box input{width:100%;background:#151515;border:1px solid #444;color:#fff;padding:7px;border-radius:7px;font-size:12px;margin-top:5px;margin-bottom:7px}
+.shift-note{font-size:10px;color:var(--muted);margin-bottom:6px;line-height:1.3}
+</style>
 </head>
 <body>
 
@@ -208,31 +114,33 @@
       <button class="btn" onclick="openEditor()">⚙️ Меню</button>
     </div>
   </div>
-  <div id="syncStatus" class="sync-badge" onclick="openEditor(); switchEditorTab('data');">🟡 Локально (нажмите для синхронизации)</div>
+  <div id="syncStatus" class="sync-badge" onclick="openEditor();switchEditorTab('data')">🟡 Локально (нажмите для синхронизации)</div>
   <div class="waiters-bar" id="waitersBar"></div>
-  <div class="waiter-hint">Нажмите на официанта для выбора • Удерживайте палец — статистика и заказы</div>
+  <div class="waiter-hint">Нажмите — выбрать • Удерживайте — статистика • Смена до 02:00</div>
 </header>
 
 <div class="filters">
-  <input class="search" id="searchInput" placeholder="Поиск по меню..." oninput="renderMenu()">
+  <input class="search" id="searchInput" placeholder="Поиск по любому слову..." oninput="renderMenu()">
 </div>
 <div class="dept-tabs" id="deptTabs">
-  <button class="dept-tab active" onclick="setDept('all', this)">Всё</button>
-  <button class="dept-tab" onclick="setDept('kitchen', this)">Кухня</button>
-  <button class="dept-tab" onclick="setDept('bar', this)">Бар</button>
+  <button class="dept-tab active" onclick="setDept('all',this)">Всё</button>
+  <button class="dept-tab" onclick="setDept('kitchen',this)">Кухня</button>
+  <button class="dept-tab" onclick="setDept('bar',this)">Бар</button>
+  <button class="dept-tab" onclick="setDept('hookah',this)">💨 Кальяны</button>
 </div>
+<div class="cat-tabs" id="catTabs"></div>
 
 <div class="menu-list" id="menuList"></div>
 
 <div class="bottom-bar">
   <div class="totals-mini">
-    <span>Кухня: <b id="miniKitchen">0</b> ₽ | Бар: <b id="miniBar">0</b> ₽</span>
+    <span>К: <b id="miniKitchen">0</b> ₽ | Б: <b id="miniBar">0</b> ₽ | Кал: <b id="miniHookah">0</b> ₽</span>
     <strong>Итого: <span id="miniTotal">0</span> ₽</strong>
   </div>
   <button class="cart-btn" onclick="openCart()">🧾 Заказ (<span id="cartCount">0</span>)</button>
 </div>
 
-<!-- CART MODAL -->
+<!-- CART -->
 <div class="modal-bg" id="cartModal">
   <div class="modal">
     <div class="modal-header">
@@ -244,16 +152,16 @@
       <div class="summary-box">
         <span>Кухня: <b id="cartKitchen">0</b> ₽</span>
         <span>Бар: <b id="cartBar">0</b> ₽</span>
+        <span>Кальяны: <b id="cartHookah">0</b> ₽</span>
         <span>Итого: <b id="cartTotal" style="color:var(--accent)">0</b> ₽</span>
       </div>
-      <button class="btn btn-green" style="width:100%; justify-content:center; margin-top:8px; padding:14px;" onclick="saveOrder()">
-        💾 Сохранить заказ
-      </button>
+      <div class="shift-note" id="cartShiftNote"></div>
+      <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:5px;padding:13px" onclick="saveOrder()">💾 Сохранить заказ (менеджеру)</button>
     </div>
   </div>
 </div>
 
-<!-- WAITER STATS MODAL -->
+<!-- WAITER STATS -->
 <div class="modal-bg" id="waiterModal">
   <div class="modal">
     <div class="modal-header">
@@ -261,47 +169,67 @@
       <button class="close-btn" onclick="closeModal('waiterModal')">✕</button>
     </div>
     <div class="modal-body">
-      <label style="font-size:12px; color:var(--muted)">Выберите день:</label>
+      <label style="font-size:12px;color:var(--muted)">Дата смены (10:00–02:00):</label>
       <input type="date" class="date-picker" id="waiterDate" onchange="renderWaiterStats()">
+      <div class="shift-note">Заказы с 00:00 до 02:00 относятся к предыдущему дню смены.</div>
+      <div class="stat-section-title">✅ Выручка (оплачено менеджером):</div>
       <div class="stat-cards">
-        <div class="stat-card"><small>Кухня</small><strong id="wsKitchen">0 ₽</strong></div>
-        <div class="stat-card"><small>Бар</small><strong id="wsBar">0 ₽</strong></div>
-        <div class="stat-card"><small>Всего</small><strong id="wsTotal">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Кухня</small><strong id="wsKitchen">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Бар</small><strong id="wsBar">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Кальяны</small><strong id="wsHookah">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Всего</small><strong id="wsTotal">0 ₽</strong></div>
       </div>
-      <h4 style="margin:8px 0">Заказы за день:</h4>
+      <div class="stat-section-title">⏳ Ожидает оплаты (не входит в выручку):</div>
+      <div class="stat-cards">
+        <div class="stat-card unpaid"><small>Кухня</small><strong id="wsUnpaidKitchen">0 ₽</strong></div>
+        <div class="stat-card unpaid"><small>Бар</small><strong id="wsUnpaidBar">0 ₽</strong></div>
+        <div class="stat-card unpaid"><small>Кальяны</small><strong id="wsUnpaidHookah">0 ₽</strong></div>
+        <div class="stat-card unpaid"><small>Всего</small><strong id="wsUnpaidTotal">0 ₽</strong></div>
+      </div>
+      <h4 style="margin:6px 0">Заказы за день:</h4>
       <div id="waiterOrdersList"></div>
-      <h4 style="margin:12px 0 8px">Выручка по дням:</h4>
+      <h4 style="margin:10px 0 6px">Выручка по дням:</h4>
       <div id="waiterDaysList"></div>
     </div>
   </div>
 </div>
 
-<!-- MANAGER MODAL -->
+<!-- MANAGER -->
 <div class="modal-bg" id="managerModal">
   <div class="modal">
     <div class="modal-header">
-      <span>📊 Менеджер — Выручка</span>
+      <span>📊 Менеджер — Оплата и выручка</span>
       <button class="close-btn" onclick="closeModal('managerModal')">✕</button>
     </div>
     <div class="modal-body">
-      <label style="font-size:12px; color:var(--muted)">Выберите день:</label>
+      <label style="font-size:12px;color:var(--muted)">Дата смены (10:00–02:00):</label>
       <input type="date" class="date-picker" id="managerDate" onchange="renderManager()">
+      <div class="shift-note">Нажмите «✅ Отметить оплату» — только тогда заказ попадёт в выручку.</div>
+      <div class="stat-section-title">✅ Выручка (оплачено):</div>
       <div class="stat-cards">
-        <div class="stat-card"><small>Кухня</small><strong id="mgKitchen">0 ₽</strong></div>
-        <div class="stat-card"><small>Бар</small><strong id="mgBar">0 ₽</strong></div>
-        <div class="stat-card"><small>Всего</small><strong id="mgTotal">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Кухня</small><strong id="mgKitchen">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Бар</small><strong id="mgBar">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Кальяны</small><strong id="mgHookah">0 ₽</strong></div>
+        <div class="stat-card paid"><small>Всего</small><strong id="mgTotal">0 ₽</strong></div>
+      </div>
+      <div class="stat-section-title">⏳ Ожидает оплаты (не входит в выручку):</div>
+      <div class="stat-cards">
+        <div class="stat-card unpaid"><small>Кухня</small><strong id="mgUnpaidKitchen">0 ₽</strong></div>
+        <div class="stat-card unpaid"><small>Бар</small><strong id="mgUnpaidBar">0 ₽</strong></div>
+        <div class="stat-card unpaid"><small>Кальяны</small><strong id="mgUnpaidHookah">0 ₽</strong></div>
+        <div class="stat-card unpaid"><small>Всего</small><strong id="mgUnpaidTotal">0 ₽</strong></div>
       </div>
       <h4>По официантам за день:</h4>
       <div id="managerByWaiter"></div>
       <h4>Все заказы за день:</h4>
       <div id="managerOrders"></div>
-      <h4 style="margin:12px 0 8px">Сводка по всем дням:</h4>
+      <h4 style="margin:10px 0 6px">Сводка по всем сменам:</h4>
       <div id="managerAllDays"></div>
     </div>
   </div>
 </div>
 
-<!-- EDITOR MODAL -->
+<!-- EDITOR -->
 <div class="modal-bg" id="editorModal">
   <div class="modal">
     <div class="modal-header">
@@ -312,941 +240,1231 @@
       <div class="tab-row">
         <button class="tab-btn active" id="tabMenuBtn" onclick="switchEditorTab('menu')">Меню</button>
         <button class="tab-btn" id="tabWaitersBtn" onclick="switchEditorTab('waiters')">Официанты</button>
-        <button class="tab-btn" id="tabDataBtn" onclick="switchEditorTab('data')">Облако / Данные</button>
+        <button class="tab-btn" id="tabDataBtn" onclick="switchEditorTab('data')">Облако</button>
       </div>
 
       <div id="editorMenuTab">
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input id="newItemName" placeholder="Название" style="flex:2; background:#151515; border:1px solid #444; color:#fff; padding:8px; border-radius:8px;">
-          <input id="newItemPrice" type="number" placeholder="Цена" style="width:75px; background:#151515; border:1px solid #444; color:#fff; padding:8px; border-radius:8px;">
-          <select id="newItemDept" style="background:#151515; border:1px solid #444; color:#fff; padding:8px; border-radius:8px;">
-            <option value="kitchen">Кухня</option>
-            <option value="bar">Бар</option>
-          </select>
-          <button class="btn btn-accent" onclick="addNewMenuItem()">+</button>
+        <div class="add-form">
+          <div style="font-weight:700;font-size:13px;color:var(--accent)">➕ Добавить позицию</div>
+          <div class="add-form-row">
+            <input id="newItemName" placeholder="Название" style="flex:2">
+            <input id="newItemPrice" type="number" placeholder="Цена" style="width:75px">
+          </div>
+          <div class="add-form-row">
+            <input id="newItemDesc" placeholder="Описание (необязательно)">
+          </div>
+          <div class="add-form-row">
+            <select id="newItemDept" onchange="updateNewItemCatOptions()">
+              <option value="kitchen">Кухня</option>
+              <option value="bar">Бар</option>
+              <option value="hookah">Кальяны</option>
+            </select>
+            <select id="newItemCatSelect" onchange="toggleNewCatInput()"></select>
+          </div>
+          <div class="add-form-row" id="newCatCustomRow" style="display:none">
+            <input id="newItemCatCustom" placeholder="Название новой категории">
+          </div>
+          <button class="btn btn-accent" style="justify-content:center" onclick="addNewMenuItem()">Добавить позицию</button>
         </div>
+
+        <div class="add-form" style="background:#202020">
+          <div style="font-weight:700;font-size:12px;color:#ddd">📁 Создать категорию</div>
+          <div class="add-form-row">
+            <select id="newCatDept">
+              <option value="bar">Бар</option>
+              <option value="kitchen">Кухня</option>
+              <option value="hookah">Кальяны</option>
+            </select>
+            <input id="newCategoryName" placeholder="Название категории">
+            <button class="btn" onclick="createEmptyCategory()">+</button>
+          </div>
+        </div>
+
         <div id="editorMenuList"></div>
       </div>
 
-      <div id="editorWaitersTab" style="display:none;">
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input id="newWaiterName" placeholder="Имя официанта" style="flex:1; background:#151515; border:1px solid #444; color:#fff; padding:8px; border-radius:8px;">
+      <div id="editorWaitersTab" style="display:none">
+        <div class="add-form-row" style="margin-bottom:9px">
+          <input id="newWaiterName" placeholder="Имя официанта" style="background:#151515;border:1px solid #444;color:#fff;padding:8px;border-radius:8px">
           <button class="btn btn-accent" onclick="addWaiter()">Добавить</button>
         </div>
         <div id="editorWaitersList"></div>
       </div>
 
-      <div id="editorDataTab" style="display:none;">
+      <div id="editorDataTab" style="display:none">
         <div class="sync-box">
-          <div style="font-weight:700; font-size:14px; margin-bottom:4px;">🌐 Общая база для всех телефонов</div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-            Создайте общую базу в 1 клик (без регистрации) или вставьте ссылку Firebase.
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px">🌐 Общая база для всех телефонов</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Ссылка Firebase Realtime Database:</div>
+          <input id="syncUrlInput" placeholder="https://...firebasedatabase.app/">
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-green" style="flex:1;justify-content:center" onclick="connectCloudManual()">Подключить</button>
+            <button class="btn" style="flex:1;justify-content:center" onclick="pullCloud(true)">🔄 Обновить</button>
           </div>
-          <button class="btn btn-accent" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="createCloudRoom()">
-            ⚡ Создать общую базу (без регистрации)
-          </button>
-          <label style="font-size:11px; color:var(--muted);">Ссылка базы (jsonblob или Firebase RTDB):</label>
-          <input id="syncUrlInput" placeholder="https://...">
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="connectCloudManual()">Подключить</button>
-            <button class="btn" style="flex:1; justify-content:center;" onclick="pullCloud(true)">🔄 Обновить</button>
-          </div>
-          <label style="font-size:11px; color:var(--muted); margin-top:8px; display:block;">Ссылка для отправки всем официантам:</label>
+          <div style="font-size:11px;color:var(--muted);margin-top:7px">Ссылка для официантов:</div>
           <input id="shareLinkInput" readonly placeholder="Появится после подключения" onclick="this.select()">
-          <button class="btn" style="width:100%; justify-content:center; margin-top:4px;" onclick="copyShareLink()">📋 Скопировать ссылку для официантов</button>
+          <button class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="copyShareLink()">📋 Скопировать ссылку</button>
         </div>
-
-        <button class="btn" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="exportData()">📤 Экспорт JSON (резервная копия)</button>
-        <label class="btn" style="width:100%; justify-content:center; margin-bottom:8px; display:flex;">
+        <button class="btn" style="width:100%;justify-content:center;margin-bottom:7px" onclick="exportData()">📤 Экспорт JSON</button>
+        <label class="btn" style="width:100%;justify-content:center;margin-bottom:7px;display:flex">
           📥 Импорт JSON
           <input type="file" accept=".json" style="display:none" onchange="importData(event)">
         </label>
-        <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="resetAllData()">🗑 Сбросить всё</button>
+        <button class="btn btn-danger" style="width:100%;justify-content:center" onclick="resetAllData()">🗑 Сбросить меню и заказы</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-// ================= ДАННЫЕ МЕНЮ =================
-const DEFAULT_MENU = [
-  {id:1, name:"Мясо-сырное плато (280г)", desc:"пармезан, дорблю, сыр с пажитником, ростбиф, сыровяленая пепперони, хлеб тартин, маслины и оливки", price:780, cat:"Закуски", dept:"kitchen"},
-  {id:2, name:"Жареные креветки с хлебом тартин (190г)", desc:"со сливочным маслом и розмарином / в соусе том ям", price:560, cat:"Закуски", dept:"kitchen"},
-  {id:3, name:"Ассорти из закусок к пиву (525/30/30г)", desc:"чесночные гренки, сырные шарики, кольца кальмара, куриные наггетсы, картофель фри, соусы кетчуп и тар-тар", price:870, cat:"Закуски", dept:"kitchen"},
-  {id:4, name:"Куриные наггетсы с картофелем фри и кетчупом (210г)", desc:"", price:310, cat:"Закуски", dept:"kitchen"},
-  {id:5, name:"Картофель фри с сырным соусом и беконом (245г)", desc:"", price:420, cat:"Закуски", dept:"kitchen"},
-  {id:6, name:"Чесночные гренки на компанию (320/60г)", desc:"с соусами коктейльный, тар-тар", price:450, cat:"Закуски", dept:"kitchen"},
-  {id:7, name:"Соус: Кетчуп / Майонез / Сметана (50г)", desc:"", price:60, cat:"Соусы", dept:"kitchen"},
-  {id:8, name:"Соус: Барбекю / Тар-тар / Сырный / Ранч (50г)", desc:"", price:70, cat:"Соусы", dept:"kitchen"},
+// ================= КАТЕГОРИИ =================
+const DEFAULT_CATS = {
+  kitchen: ["Закуски","Соусы","Салаты","Супы","Роллы","Лонг роллы","Горячие роллы","Пицца","Римская пицца","Паста и горячее","Гарниры","Детям","Десерты"],
+  bar: ["Вино игристое","Вино белое","Вино розовое","Вино красное","Крепкий алкоголь","Коктейли","Лимонады и авторские","Милкшейки","Смузи","Пиво и сидр","Напитки","Чай и кофе"],
+  hookah: ["Кальяны"]
+};
 
-  {id:10, name:"Цезарь с куриной грудкой (260г)", desc:"", price:580, cat:"Салаты", dept:"kitchen"},
-  {id:11, name:"Цезарь с креветками (220г)", desc:"", price:790, cat:"Салаты", dept:"kitchen"},
-  {id:12, name:"Руккола-креветки (190г)", desc:"с авокадо, черри и сладким чили", price:650, cat:"Салаты", dept:"kitchen"},
-  {id:13, name:"С ростбифом, редисом и каперсами (200г)", desc:"с томатами черри, картофелем, красным луком, салатом айсберг и медово-горчичной заправкой", price:520, cat:"Салаты", dept:"kitchen"},
-  {id:14, name:"С лососем и страчателлой (250г)", desc:"миксом салатов, черри, огурцами и ореховым соусом", price:690, cat:"Салаты", dept:"kitchen"},
-  {id:15, name:"Греческий (200г)", desc:"помидоры, огурцы, сыр фета, болгарский перец, лист салата, маслины, оливки, красный лук, орегано, оливковое масло", price:420, cat:"Салаты", dept:"kitchen"},
-  {id:16, name:"Поке с креветкой/лососем (260г)", desc:"рисом, авокадо, манго, рукколой, помидорами и соусом рони", price:590, cat:"Салаты", dept:"kitchen"},
-
-  {id:20, name:"Том ям с морепродуктами и курицей (стандартный)", desc:"тайская классика с остро-пряным бульоном, кокосовым молоком, помидорами и шампиньонами, подаем с теплым заправленным рисом", price:620, cat:"Супы", dept:"kitchen"},
-  {id:21, name:"Том ям с морепродуктами и курицей (большой)", desc:"", price:960, cat:"Супы", dept:"kitchen"},
-  {id:22, name:"Рамен с рваной говядиной (стандартный)", desc:"", price:430, cat:"Супы", dept:"kitchen"},
-  {id:23, name:"Рамен с рваной говядиной (большой)", desc:"", price:610, cat:"Супы", dept:"kitchen"},
-  {id:24, name:"Борщ (300/30г)", desc:"", price:390, cat:"Супы", dept:"kitchen"},
-
-  {id:30, name:"Филадельфия (250г / понг)", desc:"лосось, сливочный сыр, огурец (цена за ролл; понг +240₽)", price:620, cat:"Роллы", dept:"kitchen"},
-  {id:31, name:"Канада (220г / понг)", desc:"копченый угорь, лосось, майонез, огурец, соус унаги (понг +240₽)", price:670, cat:"Роллы", dept:"kitchen"},
-  {id:32, name:"Фэйковый краб в соусе рони (250г / понг)", desc:"фэйковый краб, огурец, соусы рони и яки (понг +130₽)", price:360, cat:"Роллы", dept:"kitchen"},
-  {id:33, name:"Никкей с лососем татаки (250г / понг)", desc:"креветки, лосось, авокадо, икра масаго, перчик халапеньо, арахис, салат айсберг, медово-лаймовая заправка (понг +260₽)", price:660, cat:"Роллы", dept:"kitchen"},
-  {id:34, name:"Хосомаки микс с соусом рони (310г / понг)", desc:"с лососем, тунцом, огурцом и соусом терияки (понг +150₽)", price:430, cat:"Роллы", dept:"kitchen"},
-  {id:35, name:"Аризона (240г / понг)", desc:"копченый лосось, сливочный сыр, авокадо, огурец, темпурная стружка, кунжут, соус унаги (понг +140₽)", price:420, cat:"Роллы", dept:"kitchen"},
-  {id:36, name:"Сливочная креветка (260г / понг)", desc:"креветки в сливочном соусе, сливочный сыр, соусы унаги и шрирача (понг +160₽)", price:480, cat:"Роллы", dept:"kitchen"},
-  {id:37, name:"Терияки чикен (230г / понг)", desc:"куриное филе в соусе терияки, сливочный сыр, огурец, темпурная стружка (понг +120₽)", price:360, cat:"Роллы", dept:"kitchen"},
-  {id:38, name:"С креветкой по-азиатски (250г / понг)", desc:"креветки, сливочный сыр, огурец, икра масаго (понг +160₽)", price:480, cat:"Роллы", dept:"kitchen"},
-  {id:39, name:"Горячий ролл: С лососем и крабом (220г)", desc:"лосось, краб в соусе яки, огурец, соус спайси", price:480, cat:"Роллы", dept:"kitchen"},
-  {id:40, name:"Горячий ролл: С креветкой и крабом (200г)", desc:"креветка, огурец, краб в соусе яки, икра масаго, соус унаги", price:480, cat:"Роллы", dept:"kitchen"},
-
-  {id:50, name:"Маргарита гальбани (330г)", desc:"классика с соусом помодоро и рассольной моцареллой", price:450, cat:"Пицца", dept:"kitchen"},
-  {id:51, name:"Карбонара с беконом (420г)", desc:"на сливочном соусе с пармезаном", price:610, cat:"Пицца", dept:"kitchen"},
-  {id:52, name:"Салями-страчателла (430г)", desc:"с соусом помодоро и сушеными маслинами", price:610, cat:"Пицца", dept:"kitchen"},
-  {id:53, name:"Пепперони (400г)", desc:"с соусом помодоро", price:610, cat:"Пицца", dept:"kitchen"},
-  {id:54, name:"С белыми грибами и цыпленком (510г)", desc:"", price:690, cat:"Пицца", dept:"kitchen"},
-  {id:55, name:"Мясная BBQ (510г)", desc:"с салями, цыпленком, беконом и соусом BBQ", price:710, cat:"Пицца", dept:"kitchen"},
-  {id:56, name:"Цыпленок ранч (500г)", desc:"с беконом, черри, рукколой, соусами сырный и ранч", price:610, cat:"Пицца", dept:"kitchen"},
-  {id:57, name:"Ассорти салями (440г)", desc:"салями, пепперони и милано, болгарский перец, халапеньо, фисташки и соус помодоро", price:690, cat:"Пицца", dept:"kitchen"},
-  {id:58, name:"4 Сыра (430г)", desc:"дорблю, моцарелла, пармезан, сливочный сыр, томатный соус, руккола", price:590, cat:"Пицца", dept:"kitchen"},
-  {id:59, name:"Римская пицца: Мясная (600г)", desc:"пышное хрустящее тесто, салями, пепперони и милано, бекон, черри, оливки и суш. маслины", price:810, cat:"Пицца", dept:"kitchen"},
-  {id:60, name:"Римская пицца: Груша дорблю (580г)", desc:"сливочный соус с карамелизированной грушей, тимьяном, грецким орехом и сыром дорблю", price:730, cat:"Пицца", dept:"kitchen"},
-  {id:61, name:"Римская пицца: Пепперони (500г)", desc:"с соусом помодоро", price:680, cat:"Пицца", dept:"kitchen"},
-
-  {id:70, name:"Карбонара с беконом (260г)", desc:"", price:460, cat:"Паста и горячее", dept:"kitchen"},
-  {id:71, name:"Паста с креветками помодоро (350г)", desc:"", price:620, cat:"Паста и горячее", dept:"kitchen"},
-  {id:72, name:"Лапша удон в соусе том ям (330г)", desc:"с морепродуктами, цукини и шампиньонами", price:620, cat:"Паста и горячее", dept:"kitchen"},
-  {id:73, name:"Лапша удон с курицей (300г)", desc:"на кокосовом молоке с шампиньонами, цукини, луком и болгарским перцем", price:450, cat:"Паста и горячее", dept:"kitchen"},
-  {id:74, name:"Паста с белыми грибами и ростбифом (320г)", desc:"", price:590, cat:"Паста и горячее", dept:"kitchen"},
-  {id:75, name:"Куриный шницель в перечном соусе с фри и пармезаном (400г)", desc:"", price:580, cat:"Паста и горячее", dept:"kitchen"},
-  {id:76, name:"Шашлык куриный с соусом тар-тар (150/120г)", desc:"", price:560, cat:"Паста и горячее", dept:"kitchen"},
-  {id:77, name:"Пельмени с мясом в бульоне или без (250г)", desc:"подаются со сметаной", price:460, cat:"Паста и горячее", dept:"kitchen"},
-  {id:78, name:"Гарнир: Картофель фри (70г)", desc:"при заказе шашлыка", price:99, cat:"Паста и горячее", dept:"kitchen"},
-  {id:79, name:"Гарнир: Картофель бейби (100г)", desc:"при заказе шашлыка", price:99, cat:"Паста и горячее", dept:"kitchen"},
-
-  {id:80, name:"Детям: Картофель фри (малая порция)", desc:"", price:130, cat:"Детям", dept:"kitchen"},
-  {id:81, name:"Детям: Картофель фри (стандартная порция)", desc:"", price:220, cat:"Детям", dept:"kitchen"},
-  {id:82, name:"Детям: Картофель фри (большая порция)", desc:"", price:310, cat:"Детям", dept:"kitchen"},
-  {id:83, name:"Детям: Куриные наггетсы с картофелем фри и кетчупом (210г)", desc:"", price:310, cat:"Детям", dept:"kitchen"},
-  {id:84, name:"Детям: Пельмешки с мясом со сметаной (200/30г)", desc:"варёные или жареные", price:250, cat:"Детям", dept:"kitchen"},
-  {id:85, name:"Детям: Салат из овощей со сметаной (130г)", desc:"помидор, огурец", price:170, cat:"Детям", dept:"kitchen"},
-  {id:86, name:"Детям: Борщ (300/30г)", desc:"", price:260, cat:"Детям", dept:"kitchen"},
-  {id:87, name:"Детям: Тортик Радужный с M&M's (130г)", desc:"", price:280, cat:"Детям", dept:"kitchen"},
-  {id:88, name:"Десерты (ассортимент уточняйте у официанта)", desc:"", price:0, cat:"Детям", dept:"kitchen"},
-
-  {id:200, name:"Мартини, Асти", desc:"игристое вино", price:4300, cat:"Вино игристое", dept:"bar"},
-  {id:201, name:"Мартини, Просекко", desc:"", price:4200, cat:"Вино игристое", dept:"bar"},
-  {id:202, name:"Ламбруско Бьянко", desc:"", price:3200, cat:"Вино игристое", dept:"bar"},
-  {id:203, name:"Каза Костелл Лира", desc:"", price:3700, cat:"Вино игристое", dept:"bar"},
-  {id:204, name:"Мелокаджио (бокал/бутылка)", desc:"", price:390, cat:"Вино игристое", dept:"bar"},
-  {id:205, name:"Нуар Брю, Пэр Ле Мэр, Пино Блан (бокал/бутылка)", desc:"", price:430, cat:"Вино игристое", dept:"bar"},
-  {id:206, name:"Шато Томано, Пэр Ле Мэр, Пино Нуар", desc:"", price:2400, cat:"Вино игристое", dept:"bar"},
-  {id:210, name:"Пэ Гран Нуар, Шардоне", desc:"", price:3600, cat:"Вино белое", dept:"bar"},
-  {id:211, name:"Море & Бриз Вино Верде (бокал/бутылка)", desc:"", price:550, cat:"Вино белое", dept:"bar"},
-  {id:212, name:"Элснбефбадо Тулпло, Альбариньо", desc:"", price:3300, cat:"Вино белое", dept:"bar"},
-  {id:213, name:"Сонта Карайпол, Совиньон Блан (бокал/бутылка)", desc:"", price:450, cat:"Вино белое", dept:"bar"},
-  {id:214, name:"Монико, Апатланская долина", desc:"", price:2300, cat:"Вино белое", dept:"bar"},
-  {id:215, name:"Фанагория, Номерной Резерв (бокал/бутылка)", desc:"", price:390, cat:"Вино белое", dept:"bar"},
-  {id:216, name:"Янтарный берег, Рислинг (бокал/бутылка)", desc:"", price:390, cat:"Вино белое", dept:"bar"},
-  {id:220, name:"Мено ла Терра, Пино Гриджио Блаш (бокал/бутылка)", desc:"", price:510, cat:"Вино розовое", dept:"bar"},
-  {id:221, name:"Море & Бриз Вино Верде (розовое)", desc:"", price:2990, cat:"Вино розовое", dept:"bar"},
-  {id:222, name:"Фруктовое вино девинное", desc:"", price:390, cat:"Вино розовое", dept:"bar"},
-  {id:230, name:"Ле Гран Нуар, Пино Нуар", desc:"", price:3500, cat:"Вино красное", dept:"bar"},
-  {id:231, name:"Сонта Карайпол, Карменер (бокал/бутылка)", desc:"", price:450, cat:"Вино красное", dept:"bar"},
-  {id:232, name:"Киндзмараули", desc:"", price:2500, cat:"Вино красное", dept:"bar"},
-  {id:233, name:"Амино Аристов, Мисхела (бокал/бутылка)", desc:"", price:390, cat:"Вино красное", dept:"bar"},
-  {id:234, name:"Фанагория, Номерной Резерв (красное)", desc:"", price:390, cat:"Вино красное", dept:"bar"},
-  {id:235, name:"Шато Томано, Цинандали (бокал/бутылка)", desc:"", price:380, cat:"Вино красное", dept:"bar"},
-
-  {id:240, name:"Водка Сорока", desc:"", price:280, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:241, name:"Водка Белуга Нобл", desc:"", price:390, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:242, name:"Виски Джемесон (Ирландский)", desc:"", price:470, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:243, name:"Виски Джек Дэниэлс", desc:"", price:510, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:244, name:"Виски Дюарс 8 лет", desc:"", price:550, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:245, name:"Виски Джемесон Премиум", desc:"", price:580, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:246, name:"Бурбон Джим Бим", desc:"", price:490, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:247, name:"Джин Бомбей Сапфир", desc:"", price:520, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:248, name:"Ром Гавана Бланко", desc:"", price:430, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:249, name:"Ром Бакарди Аньехо", desc:"", price:450, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:250, name:"Ром Оакхарт Ориджинал Спайсд Голд", desc:"", price:460, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:251, name:"Бренди Арарат 3*", desc:"", price:430, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:252, name:"Бренди Арарат 5*", desc:"", price:460, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:253, name:"Коньяк Курвуазье VS", desc:"", price:780, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:254, name:"Коньяк Курвуазье VSOP", desc:"", price:1020, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:255, name:"Текила Бланко", desc:"", price:510, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:256, name:"Текила Эсполон Репосадо", desc:"", price:540, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:257, name:"Вермут Мартини Бьянко / Россо / Экстра Драй", desc:"", price:420, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:258, name:"Вермут Мартини Фиеро", desc:"", price:420, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:259, name:"Наливка Перегон Оливье", desc:"", price:230, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:260, name:"Сэт из напитков", desc:"", price:650, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:261, name:"Биттер Туинерс", desc:"", price:260, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:262, name:"Егермейстер", desc:"", price:460, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:263, name:"Самбука", desc:"", price:420, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:264, name:"Сарти Роза", desc:"", price:430, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:265, name:"Биттер Кампари", desc:"", price:410, cat:"Крепкий алкоголь", dept:"bar"},
-  {id:266, name:"Апероль", desc:"", price:410, cat:"Крепкий алкоголь", dept:"bar"},
-
-  {id:270, name:"Апероль спритц", desc:"", price:520, cat:"Коктейли", dept:"bar"},
-  {id:271, name:"Кампари спритц", desc:"", price:520, cat:"Коктейли", dept:"bar"},
-  {id:272, name:"Сарти спритц", desc:"", price:520, cat:"Коктейли", dept:"bar"},
-  {id:273, name:"Бомб Кэмпари", desc:"", price:450, cat:"Коктейли", dept:"bar"},
-  {id:274, name:"Джин-тоник", desc:"", price:420, cat:"Коктейли", dept:"bar"},
-  {id:275, name:"Малиновый джин-тоник", desc:"", price:430, cat:"Коктейли", dept:"bar"},
-  {id:276, name:"Мартини Фиеро-тоник", desc:"", price:390, cat:"Коктейли", dept:"bar"},
-  {id:277, name:"Тропическая сангрия (бокал/кувшин)", desc:"", price:330, cat:"Коктейли", dept:"bar"},
-  {id:278, name:"Красная сангрия (бокал/кувшин)", desc:"", price:330, cat:"Коктейли", dept:"bar"},
-  {id:279, name:"Клуб либре", desc:"", price:370, cat:"Коктейли", dept:"bar"},
-  {id:280, name:"Кампари Негрони", desc:"", price:470, cat:"Коктейли", dept:"bar"},
-  {id:281, name:"Виски кола", desc:"", price:370, cat:"Коктейли", dept:"bar"},
-  {id:282, name:"Пино Колада", desc:"", price:420, cat:"Коктейли", dept:"bar"},
-  {id:283, name:"Ягодный мун", desc:"", price:340, cat:"Коктейли", dept:"bar"},
-  {id:284, name:"Мохито", desc:"", price:470, cat:"Коктейли", dept:"bar"},
-  {id:285, name:"Мая Тай", desc:"", price:480, cat:"Коктейли", dept:"bar"},
-  {id:286, name:"Лонг Айленд", desc:"", price:440, cat:"Коктейли", dept:"bar"},
-  {id:287, name:"Крафтсфу", desc:"", price:440, cat:"Коктейли", dept:"bar"},
-  {id:288, name:"Белый русский", desc:"", price:360, cat:"Коктейли", dept:"bar"},
-
-  {id:290, name:"Персиковый щербет", desc:"", price:470, cat:"Лимонады и смузи", dept:"bar"},
-  {id:291, name:"Минк Тропик", desc:"", price:470, cat:"Лимонады и смузи", dept:"bar"},
-  {id:292, name:"Орео Драйв", desc:"", price:470, cat:"Лимонады и смузи", dept:"bar"},
-  {id:293, name:"Космо", desc:"", price:420, cat:"Лимонады и смузи", dept:"bar"},
-  {id:294, name:"Love is", desc:"", price:420, cat:"Лимонады и смузи", dept:"bar"},
-  {id:295, name:"Мими Дони", desc:"", price:420, cat:"Лимонады и смузи", dept:"bar"},
-  {id:296, name:"Тропический лимонад", desc:"", price:260, cat:"Лимонады и смузи", dept:"bar"},
-  {id:297, name:"Камау Колада", desc:"", price:260, cat:"Лимонады и смузи", dept:"bar"},
-  {id:298, name:"Манго-маракуйя", desc:"", price:260, cat:"Лимонады и смузи", dept:"bar"},
-  {id:299, name:"Клубника-арбуз", desc:"", price:260, cat:"Лимонады и смузи", dept:"bar"},
-  {id:300, name:"Джинжер лимонад", desc:"", price:260, cat:"Лимонады и смузи", dept:"bar"},
-  {id:301, name:"Малиновая крем-сода", desc:"", price:260, cat:"Лимонады и смузи", dept:"bar"},
-  {id:302, name:"Мохито Лайт", desc:"", price:310, cat:"Лимонады и смузи", dept:"bar"},
-  {id:303, name:"Милкшейк «Лето» с большим ладдо", desc:"", price:470, cat:"Лимонады и смузи", dept:"bar"},
-  {id:304, name:"Милкшейк Сникерс", desc:"", price:350, cat:"Лимонады и смузи", dept:"bar"},
-  {id:305, name:"Милкшейк ЭКЗО", desc:"", price:350, cat:"Лимонады и смузи", dept:"bar"},
-  {id:306, name:"Милкшейк Клубника-банан", desc:"", price:320, cat:"Лимонады и смузи", dept:"bar"},
-  {id:307, name:"Милкшейк Манго-карамель", desc:"", price:320, cat:"Лимонады и смузи", dept:"bar"},
-  {id:308, name:"Милкшейк Банан-шоколад", desc:"", price:320, cat:"Лимонады и смузи", dept:"bar"},
-  {id:309, name:"Милкшейк Классический", desc:"", price:280, cat:"Лимонады и смузи", dept:"bar"},
-  {id:310, name:"Смузи Ягодный", desc:"", price:310, cat:"Лимонады и смузи", dept:"bar"},
-  {id:311, name:"Смузи Тропический", desc:"", price:310, cat:"Лимонады и смузи", dept:"bar"},
-  {id:312, name:"Смузи Манго", desc:"", price:310, cat:"Лимонады и смузи", dept:"bar"},
-
-  {id:320, name:"Разливное: Хеллес (0.5л)", desc:"", price:320, cat:"Пиво и сидр", dept:"bar"},
-  {id:321, name:"Разливное: Крушовице Кёльш (0.5л)", desc:"", price:380, cat:"Пиво и сидр", dept:"bar"},
-  {id:322, name:"Бут: Крушовице Кёльш 0.0", desc:"", price:340, cat:"Пиво и сидр", dept:"bar"},
-  {id:323, name:"Бут: Крушовице Кёльш", desc:"", price:340, cat:"Пиво и сидр", dept:"bar"},
-  {id:324, name:"Бут: Крушовице Кёльш 0.5", desc:"", price:360, cat:"Пиво и сидр", dept:"bar"},
-  {id:325, name:"Бут: Майкоп Амбер Бир Бланш", desc:"", price:370, cat:"Пиво и сидр", dept:"bar"},
-  {id:326, name:"Бут: АРА", desc:"", price:480, cat:"Пиво и сидр", dept:"bar"},
-  {id:327, name:"Бут: Milk of Amnesia", desc:"", price:480, cat:"Пиво и сидр", dept:"bar"},
-  {id:328, name:"Бут: Джоус, Атомная прачечная", desc:"", price:570, cat:"Пиво и сидр", dept:"bar"},
-  {id:329, name:"Бут: Крикс", desc:"", price:280, cat:"Пиво и сидр", dept:"bar"},
-  {id:330, name:"Бут: Остролица", desc:"", price:280, cat:"Пиво и сидр", dept:"bar"},
-  {id:331, name:"Сидр", desc:"", price:340, cat:"Пиво и сидр", dept:"bar"},
-
-  {id:340, name:"Добрый Кола", desc:"", price:190, cat:"Напитки", dept:"bar"},
-  {id:341, name:"БонАква", desc:"", price:180, cat:"Напитки", dept:"bar"},
-  {id:342, name:"Лимонад Ларосиа", desc:"", price:250, cat:"Напитки", dept:"bar"},
-  {id:343, name:"Квас", desc:"", price:140, cat:"Напитки", dept:"bar"},
-  {id:344, name:"Бёрн оригинальный", desc:"", price:310, cat:"Напитки", dept:"bar"},
-  {id:345, name:"Морс Добрый", desc:"", price:140, cat:"Напитки", dept:"bar"},
-  {id:346, name:"Сок Рич", desc:"", price:140, cat:"Напитки", dept:"bar"},
-  {id:347, name:"Сок Добрый", desc:"", price:140, cat:"Напитки", dept:"bar"},
-
-  {id:350, name:"Чай зеленый Лойка", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:351, name:"Чай зеленый Жасминовый", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:352, name:"Чай черный Дянь хун", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:353, name:"Чай черный Гиба", desc:"", price:290, cat:"Чай и кофе", dept:"bar"},
-  {id:354, name:"Улун Те Гуань Инь", desc:"", price:290, cat:"Чай и кофе", dept:"bar"},
-  {id:355, name:"Улун Да Хун Пао", desc:"", price:290, cat:"Чай и кофе", dept:"bar"},
-  {id:356, name:"Авторский сбор: Облепиха с корицей и мятой", desc:"", price:330, cat:"Чай и кофе", dept:"bar"},
-  {id:357, name:"Авторский сбор: Ежевика с карамелью", desc:"", price:330, cat:"Чай и кофе", dept:"bar"},
-  {id:358, name:"Тизан Иван-чай", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:359, name:"Травяной сбор «Алтайский»", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:360, name:"Травяной сбор «Алтайский луг»", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:361, name:"Травяной сбор «Здоровый сон»", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:362, name:"Кофе Эспрессо", desc:"", price:130, cat:"Чай и кофе", dept:"bar"},
-  {id:363, name:"Кофе Американо", desc:"", price:170, cat:"Чай и кофе", dept:"bar"},
-  {id:364, name:"Кофе Капучино", desc:"", price:230, cat:"Чай и кофе", dept:"bar"},
-  {id:365, name:"Кофе Латте", desc:"", price:250, cat:"Чай и кофе", dept:"bar"},
-  {id:366, name:"Какао с маршмеллоу", desc:"", price:230, cat:"Чай и кофе", dept:"bar"},
-  {id:367, name:"Ванильный раф", desc:"", price:270, cat:"Чай и кофе", dept:"bar"},
-  {id:368, name:"Раф соленая карамель", desc:"", price:300, cat:"Чай и кофе", dept:"bar"},
-  {id:369, name:"К чаю/кофе (доп. сиропы, молоко и т.п.)", desc:"", price:50, cat:"Чай и кофе", dept:"bar"}
+// ================= МЕНЮ =================
+const RAW_MENU = [
+[1,"kitchen","Закуски","Мясо-сырное плато (280г)",780,"пармезан, дорблю, сыр с пажитником, ростбиф, сыровяленая пепперони, хлеб тартин, маслины и оливки"],
+[2,"kitchen","Закуски","Жареные креветки с хлебом тартин (190г)",560,"со сливочным маслом и розмарином / в соусе том ям"],
+[3,"kitchen","Закуски","Ассорти из закусок к пиву (525/30/30г)",870,"чесночные гренки, сырные шарики, кольца кальмара, куриные наггетсы, картофель фри, соусы кетчуп и тар-тар"],
+[4,"kitchen","Закуски","Куриные наггетсы с картофелем фри и кетчупом (210г)",310,""],
+[5,"kitchen","Закуски","Картофель фри с сырным соусом и беконом (245г)",420,""],
+[6,"kitchen","Закуски","Чесночные гренки на компанию (320/60г)",450,"с соусами коктейльный, тар-тар"],
+[7,"kitchen","Соусы","Соус: Кетчуп / Майонез / Сметана (50г)",60,""],
+[8,"kitchen","Соусы","Соус: Барбекю / Тар-тар / Сырный / Ранч (50г)",70,""],
+[10,"kitchen","Салаты","Цезарь с куриной грудкой (260г)",580,""],
+[11,"kitchen","Салаты","Цезарь с креветками (220г)",790,""],
+[12,"kitchen","Салаты","Руккола-креветки (190г)",650,"с авокадо, черри и сладким чили"],
+[13,"kitchen","Салаты","С ростбифом, редисом и каперсами (200г)",520,"с томатами черри, картофелем, красным луком, салатом айсберг и медово-горчичной заправкой"],
+[14,"kitchen","Салаты","С лососем и страчателлой (250г)",690,"миксом салатов, черри, огурцами и ореховым соусом"],
+[15,"kitchen","Салаты","Греческий (200г)",420,"помидоры, огурцы, сыр фета, болгарский перец, лист салата, маслины, оливки, красный лук, орегано, оливковое масло"],
+[16,"kitchen","Салаты","Поке с креветкой/лососем (260г)",590,"рисом, авокадо, манго, рукколой, помидорами и соусом рони"],
+[20,"kitchen","Супы","Том ям с морепродуктами и курицей (стандартный)",620,"тайская классика с остро-пряным бульоном, кокосовым молоком, помидорами и шампиньонами, подаем с теплым заправленным рисом"],
+[21,"kitchen","Супы","Том ям с морепродуктами и курицей (большой)",960,""],
+[22,"kitchen","Супы","Рамен с рваной говядиной (стандартный)",430,""],
+[23,"kitchen","Супы","Рамен с рваной говядиной (большой)",610,""],
+[24,"kitchen","Супы","Борщ (300/30г)",390,""],
+[30,"kitchen","Роллы","Филадельфия (250г / понг)",620,"лосось, сливочный сыр, огурец (цена за ролл; понг +240₽)"],
+[31,"kitchen","Роллы","Канада (220г / понг)",670,"копченый угорь, лосось, майонез, огурец, соус унаги (понг +240₽)"],
+[32,"kitchen","Роллы","Фэйковый краб в соусе рони (250г / понг)",360,"фэйковый краб, огурец, соусы рони и яки (понг +130₽)"],
+[33,"kitchen","Роллы","Никкей с лососем татаки (250г / понг)",660,"креветки, лосось, авокадо, икра масаго, перчик халапеньо, арахис, салат айсберг, медово-лаймовая заправка (понг +260₽)"],
+[34,"kitchen","Роллы","Хосомаки микс с соусом рони (310г / понг)",430,"с лососем, тунцом, огурцом и соусом терияки (понг +150₽)"],
+[35,"kitchen","Роллы","Аризона (240г / понг)",420,"копченый лосось, сливочный сыр, авокадо, огурец, темпурная стружка, кунжут, соус унаги (понг +140₽)"],
+[36,"kitchen","Роллы","Сливочная креветка (260г / понг)",480,"креветки в сливочном соусе, сливочный сыр, соусы унаги и шрирача (понг +160₽)"],
+[37,"kitchen","Роллы","Терияки чикен (230г / понг)",360,"куриное филе в соусе терияки, сливочный сыр, огурец, темпурная стружка (понг +120₽)"],
+[38,"kitchen","Роллы","С креветкой по-азиатски (250г / понг)",480,"креветки, сливочный сыр, огурец, икра масаго (понг +160₽)"],
+[130,"kitchen","Лонг роллы","Филадельфия (Лонг ролл 250г / понг)",860,"лосось, сливочный сыр, огурец"],
+[131,"kitchen","Лонг роллы","Канада (Лонг ролл 220г / понг)",910,"копченый угорь, лосось, майонез, огурец, соус унаги"],
+[132,"kitchen","Лонг роллы","Фэйковый краб в соусе рони (Лонг ролл 250г / понг)",490,"фэйковый краб, огурец, соусы рони и яки"],
+[133,"kitchen","Лонг роллы","Никкей с лососем татаки (Лонг ролл 250г / понг)",920,"креветки, лосось, авокадо, икра масаго, перчик халапеньо, арахис, салат айсберг, медово-лаймовая заправка"],
+[134,"kitchen","Лонг роллы","Хосомаки микс с соусом рони (Лонг ролл 310г / понг)",580,"с лососем, тунцом, огурцом и соусом терияки"],
+[135,"kitchen","Лонг роллы","Аризона (Лонг ролл 240г / понг)",560,"копченый лосось, сливочный сыр, авокадо, огурец, темпурная стружка, кунжут, соус унаги"],
+[136,"kitchen","Лонг роллы","Сливочная креветка (Лонг ролл 260г / понг)",640,"креветки в сливочном соусе, сливочный сыр, соусы унаги и шрирача"],
+[137,"kitchen","Лонг роллы","Терияки чикен (Лонг ролл 230г / понг)",480,"куриное филе в соусе терияки, сливочный сыр, огурец, темпурная стружка"],
+[138,"kitchen","Лонг роллы","С креветкой по-азиатски (Лонг ролл 250г / понг)",640,"креветки, сливочный сыр, огурец, икра масаго"],
+[39,"kitchen","Горячие роллы","Горячий ролл: С лососем и крабом (220г)",480,"лосось, краб в соусе яки, огурец, соус спайси"],
+[40,"kitchen","Горячие роллы","Горячий ролл: С креветкой и крабом (200г)",480,"креветка, огурец, краб в соусе яки, икра масаго, соус унаги"],
+[50,"kitchen","Пицца","Маргарита гальбани (330г)",450,"классика с соусом помодоро и рассольной моцареллой"],
+[51,"kitchen","Пицца","Карбонара с беконом (420г)",610,"на сливочном соусе с пармезаном"],
+[52,"kitchen","Пицца","Салями-страчателла (430г)",610,"с соусом помодоро и сушеными маслинами"],
+[53,"kitchen","Пицца","Пепперони (400г)",610,"с соусом помодоро"],
+[54,"kitchen","Пицца","С белыми грибами и цыпленком (510г)",690,""],
+[55,"kitchen","Пицца","Мясная BBQ (510г)",710,"с салями, цыпленком, беконом и соусом BBQ"],
+[56,"kitchen","Пицца","Цыпленок ранч (500г)",610,"с беконом, черри, рукколой, соусами сырный и ранч"],
+[57,"kitchen","Пицца","Ассорти салями (440г)",690,"салями, пепперони и милано, болгарский перец, халапеньо, фисташки и соус помодоро"],
+[58,"kitchen","Пицца","4 Сыра (430г)",590,"дорблю, моцарелла, пармезан, сливочный сыр, томатный соус, руккола"],
+[59,"kitchen","Римская пицца","Римская пицца: Мясная (600г)",810,"пышное хрустящее тесто, салями, пепперони и милано, бекон, черри, оливки и суш. маслины"],
+[60,"kitchen","Римская пицца","Римская пицца: Груша дорблю (580г)",730,"сливочный соус с карамелизированной грушей, тимьяном, грецким орехом и сыром дорблю"],
+[61,"kitchen","Римская пицца","Римская пицца: Пепперони (500г)",680,"с соусом помодоро"],
+[70,"kitchen","Паста и горячее","Карбонара с беконом (260г)",460,""],
+[71,"kitchen","Паста и горячее","Паста с креветками помодоро (350г)",620,""],
+[72,"kitchen","Паста и горячее","Лапша удон в соусе том ям (330г)",620,"с морепродуктами, цукини и шампиньонами"],
+[73,"kitchen","Паста и горячее","Лапша удон с курицей (300г)",450,"на кокосовом молоке с шампиньонами, цукини, луком и болгарским перцем"],
+[74,"kitchen","Паста и горячее","Паста с белыми грибами и ростбифом (320г)",590,""],
+[75,"kitchen","Паста и горячее","Куриный шницель в перчном соусе с фри и пармезаном (400г)",580,""],
+[76,"kitchen","Паста и горячее","Шашлык куриный с соусом тар-тар (150/120г)",560,""],
+[77,"kitchen","Паста и горячее","Пельмени с мясом в бульоне или без (250г)",460,"подаются со сметаной"],
+[78,"kitchen","Гарниры","Гарнир: Картофель фри (70г)",99,"при заказе шашлыка"],
+[79,"kitchen","Гарниры","Гарнир: Картофель бейби (100г)",99,"при заказе шашлыка"],
+[80,"kitchen","Детям","Детям: Картофель фри (малая порция)",130,""],
+[81,"kitchen","Детям","Детям: Картофель фри (стандартная порция)",220,""],
+[82,"kitchen","Детям","Детям: Картофель фри (большая порция)",310,""],
+[83,"kitchen","Детям","Детям: Куриные наггетсы с картофелем фри и кетчупом (210г)",310,""],
+[84,"kitchen","Детям","Детям: Пельмешки с мясом со сметаной (200/30г)",250,"варёные или жареные"],
+[85,"kitchen","Детям","Детям: Салат из овощей со сметаной (130г)",170,"помидор, огурец"],
+[86,"kitchen","Детям","Детям: Борщ (300/30г)",260,""],
+[87,"kitchen","Детям","Детям: Тортик Радужный с M&M's (130г)",280,""],
+[200,"bar","Вино игристое","Мартини, Асти",4300,"игристое вино"],
+[201,"bar","Вино игристое","Мартини, Просекко",4200,""],
+[202,"bar","Вино игристое","Ламбруско Бьянко",2400,""],
+[203,"bar","Вино игристое","Кава Костель Льорд",3700,""],
+[204,"bar","Вино игристое","Меландже бокал",390,""],
+[205,"bar","Вино игристое","Шато Тамань, пер да мер , Пино Блан",430,""],
+[206,"bar","Вино игристое","Шато Томано, Пер Ла Мер, Пино Нуар",2400,""],
+[207,"bar","Вино игристое","Меландже Бутылка",2200,""],
+[210,"bar","Вино белое","Ле Гран Нуар, Шардоне",3600,""],
+[211,"bar","Вино белое","Море & гриль Винью Верде (бокал)",550,""],
+[212,"bar","Вино белое","Бьенбебидо пульпо, Альбариньо",3300,""],
+[213,"bar","Вино белое","Санта Каролина , Совиньон Блан (бокал)",450,""],
+[214,"bar","Вино белое","Мамико, Апатланская долина",2300,""],
+[215,"bar","Вино белое","Фанагория, Номерной Резерв (бокал)",390,""],
+[216,"bar","Вино белое","Высокий берег, Рислинг (бокал)",390,""],
+[217,"bar","Вино белое","Высокий берег , рислинг бутылка",2200,""],
+[218,"bar","Вино белое","Фанагория белое бутылка",2200,""],
+[219,"bar","Вино белое","Мамико белое бутылка",2300,""],
+[236,"bar","Вино белое","Санта Каролина белое бутылка",2500,""],
+[237,"bar","Вино белое","Марэ гриль белое бутылка",2990,""],
+[238,"bar","Вино белое","Шато Тамань белое бутылка",2400,""],
+[220,"bar","Вино розовое","Чело э Терра, Пино Гриджио Блаш (бокал)",510,""],
+[221,"bar","Вино розовое","Море & гриль Винью Верде (розовое)",2990,""],
+[222,"bar","Вино розовое","Ежевичное вино бокал",390,""],
+[223,"bar","Вино розовое","Ежевичное вино бутылка",2200,""],
+[230,"bar","Вино красное","Ле Гран Нуар, Пино Нуар",3500,""],
+[231,"bar","Вино красное","Санта Каролина , Карменер (бокал)",450,""],
+[232,"bar","Вино красное","Киндзмараули",2500,""],
+[233,"bar","Вино красное","Амина Аристов, мисчела (бокал)",390,""],
+[234,"bar","Вино красное","Фанагория, Номерной Резерв (красное) бокал",390,""],
+[235,"bar","Вино красное","Шато Томано, цвайгель бокал",380,""],
+[239,"bar","Вино красное","Шато Тамань красное бутылка",2200,""],
+[267,"bar","Вино красное","Фанагория красное бутылка",2200,""],
+[268,"bar","Вино красное","Санта Каролина красное бутылка",2500,""],
+[240,"bar","Крепкий алкоголь","Водка царская",280,""],
+[241,"bar","Крепкий алкоголь","Водка Белуга Нобл",390,""],
+[242,"bar","Крепкий алкоголь","Виски Уайт лэйбл",510,""],
+[243,"bar","Крепкий алкоголь","Виски Дюарс 8 лет",550,""],
+[244,"bar","Крепкий алкоголь","Виски Джемесон",580,""],
+[245,"bar","Крепкий алкоголь","Бурбон Джим Бим",490,""],
+[246,"bar","Крепкий алкоголь","Джин Бомбей Сапфир",520,""],
+[247,"bar","Крепкий алкоголь","Ром барсело Бланко",430,""],
+[248,"bar","Крепкий алкоголь","Ром Барсело Аньехо",460,""],
+[249,"bar","Крепкий алкоголь","Ром Оакхарт Ориджинал Спайсд Голд",460,""],
+[250,"bar","Крепкий алкоголь","Бренди Арарат 3*",430,""],
+[251,"bar","Крепкий алкоголь","Бренди Арарат 5*",460,""],
+[252,"bar","Крепкий алкоголь","Коньяк Курвуазье VS",780,""],
+[253,"bar","Крепкий алкоголь","Коньяк Курвуазье VSOP",1020,""],
+[254,"bar","Крепкий алкоголь","Текила Бланко",510,""],
+[255,"bar","Крепкий алкоголь","Текила Эсполон Репосадо",540,""],
+[256,"bar","Крепкий алкоголь","Вермут Мартини Бьянко / Россо / Экстра Драй",420,""],
+[257,"bar","Крепкий алкоголь","Вермут Мартини Фиеро",420,""],
+[258,"bar","Крепкий алкоголь","Наливка дня",230,""],
+[259,"bar","Крепкий алкоголь","Сет из наливок",650,""],
+[260,"bar","Крепкий алкоголь","Тундра биттер",260,""],
+[261,"bar","Крепкий алкоголь","Ягермайстер",460,""],
+[262,"bar","Крепкий алкоголь","Сливочный ликер",430,""],
+[263,"bar","Крепкий алкоголь","Сарти Роза",420,""],
+[264,"bar","Крепкий алкоголь","Биттер Кампари",410,""],
+[265,"bar","Крепкий алкоголь","Апероль",410,""],
+[266,"bar","Крепкий алкоголь","Виски Вильям",470,""],
+[269,"bar","Крепкий алкоголь","Дюарс белый",510,""],
+[270,"bar","Коктейли","Апероль спритц",520,""],
+[271,"bar","Коктейли","Кампари спритц",520,""],
+[272,"bar","Коктейли","Сарти спритц",520,""],
+[273,"bar","Коктейли","Бабл Кампари",450,""],
+[274,"bar","Коктейли","Джин-тоник",420,""],
+[275,"bar","Коктейли","Малиновый джин-тоник",430,""],
+[276,"bar","Коктейли","Мартини Фиеро-тоник",390,""],
+[277,"bar","Коктейли","Тропическая сангрия (бокал",330,""],
+[278,"bar","Коктейли","Красная сангрия (бокал",330,""],
+[279,"bar","Коктейли","Куба либре",370,""],
+[280,"bar","Коктейли","Кампари Негрони",470,""],
+[281,"bar","Коктейли","Виски кола",370,""],
+[282,"bar","Коктейли","Пино Колада",420,""],
+[283,"bar","Коктейли","Ягодный мул",340,""],
+[284,"bar","Коктейли","Мохито алк",470,""],
+[285,"bar","Коктейли","Май Тай",480,""],
+[286,"bar","Коктейли","Лонг Айленд",440,""],
+[287,"bar","Коктейли","Кристофф",440,""],
+[288,"bar","Коктейли","Белый русский",360,""],
+[289,"bar","Коктейли","Акция Кампари",790,""],
+[313,"bar","Коктейли","Акция сарти",790,""],
+[314,"bar","Коктейли","Акция Апероль",790,""],
+[315,"bar","Коктейли","Красная сангрия графин",860,""],
+[316,"bar","Коктейли","Тропическая сангрия графин",860,""],
+[290,"bar","Лимонады и авторские","Персиковый шейх",470,""],
+[291,"bar","Лимонады и авторские","Милки Тропик",470,""],
+[292,"bar","Лимонады и авторские","Орео Дрейк",470,""],
+[293,"bar","Лимонады и авторские","Космо",420,""],
+[294,"bar","Лимонады и авторские","Love is",420,""],
+[295,"bar","Лимонады и авторские","Данон",420,""],
+[296,"bar","Лимонады и авторские","Тропический лимонад",260,""],
+[297,"bar","Лимонады и авторские","Камау Колада",260,""],
+[298,"bar","Лимонады и авторские","Манго-маракуйя",260,""],
+[299,"bar","Лимонады и авторские","Клубника-арбуз",260,""],
+[300,"bar","Лимонады и авторские","Джинжер лимонад",260,""],
+[301,"bar","Лимонады и авторские","Малиновая крем-сода",260,""],
+[302,"bar","Лимонады и авторские","Мохито Лайт",310,""],
+[303,"bar","Милкшейки","Милкшейк «Лето» с большим леденцом",470,""],
+[305,"bar","Милкшейки","Милкшейк ЭКЗО",350,""],
+[306,"bar","Милкшейки","Милкшейк Клубника-банан",320,""],
+[307,"bar","Милкшейки","Милкшейк Манго-карамель",320,""],
+[308,"bar","Милкшейки","Милкшейк Банан-шоколад",320,""],
+[309,"bar","Милкшейки","Милкшейк Классический",280,""],
+[310,"bar","Смузи","Смузи Ягодный",310,""],
+[311,"bar","Смузи","Смузи детокс",310,""],
+[312,"bar","Смузи","Смузи Манго",310,""],
+[320,"bar","Пиво и сидр","Хеллес разлив",320,""],
+[321,"bar","Пиво и сидр","Крушовице разлив",380,""],
+[322,"bar","Пиво и сидр","Крушовице 0.0",340,""],
+[323,"bar","Пиво и сидр","Крушовице бутылочное",340,""],
+[324,"bar","Пиво и сидр","Крушовице темное",360,""],
+[325,"bar","Пиво и сидр","Мэйзон",370,""],
+[326,"bar","Пиво и сидр","АРА",480,""],
+[327,"bar","Пиво и сидр","Милки амнезия (Milk of Amnesia",480,""],
+[328,"bar","Пиво и сидр","Атомная прачечная",570,""],
+[340,"bar","Напитки","Добрый Кола",190,""],
+[341,"bar","Напитки","БонАква",180,""],
+[342,"bar","Напитки","Лимонад лапочка",250,""],
+[343,"bar","Напитки","Квас",140,""],
+[344,"bar","Напитки","Бёрн оригинальный",310,""],
+[345,"bar","Напитки","Морс Добрый",140,""],
+[346,"bar","Напитки","Сок Рич",140,""],
+[347,"bar","Напитки","Сок Добрый",140,""],
+[348,"bar","Напитки","Добрый лимон - лайм",190,""],
+[349,"bar","Напитки","Добрый апельсин",190,""],
+[350,"bar","Чай и кофе","Люйча",270,""],
+[351,"bar","Чай и кофе","Жасминовый",270,""],
+[352,"bar","Чай и кофе","Дянь хун",270,""],
+[353,"bar","Чай и кофе","Габа",290,""],
+[354,"bar","Чай и кофе","Те Гуань Инь",290,""],
+[355,"bar","Чай и кофе","Да Хун Пао",290,""],
+[356,"bar","Чай и кофе","Облепиха с корицей и мятой",330,""],
+[357,"bar","Чай и кофе","Ежевика с карамелью",330,""],
+[358,"bar","Чай и кофе","Иван-чай",270,""],
+[359,"bar","Чай и кофе","Травяной сбор «Алтайский»",270,""],
+[360,"bar","Чай и кофе","Травяной сбор «альпийский луг»",270,""],
+[361,"bar","Чай и кофе","Травяной сбор «Здоровый сон»",270,""],
+[362,"bar","Чай и кофе","Эспрессо",130,""],
+[363,"bar","Чай и кофе","Американо",170,""],
+[364,"bar","Чай и кофе","Капучино",230,""],
+[365,"bar","Чай и кофе","Латте",230,""],
+[366,"bar","Чай и кофе","Какао с маршмеллоу",230,""],
+[367,"bar","Чай и кофе","Ванильный раф",270,""],
+[368,"bar","Чай и кофе","Раф соленая карамель",300,""]
 ];
+const DEFAULT_MENU = RAW_MENU.map(a=>({id:a[0],dept:a[1],cat:a[2],name:a[3],price:a[4],desc:a[5]||""}));
+const DEFAULT_WAITERS = ["Алиева","Зыкова","Краснова","Лагутина","Ломакина","Риш","Султанова","Фаткуллина","Федосеева","Хегай","Шанц","Шаповал","Энгельман","Южикова","Пул бар"].map((n,i)=>({id:"w"+(i+1),name:n}));
 
 // ================= ХРАНИЛИЩЕ =================
-let menu = JSON.parse(localStorage.getItem('krisha_menu')) || JSON.parse(JSON.stringify(DEFAULT_MENU));
-let waiters = JSON.parse(localStorage.getItem('krisha_waiters')) || [
-  {id: 'w1', name: 'Официант 1'},
-  {id: 'w2', name: 'Официант 2'},
-  {id: 'w3', name: 'Официант 3'}
-];
-let orders = JSON.parse(localStorage.getItem('krisha_orders')) || [];
-let activeWaiterId = localStorage.getItem('krisha_active_waiter') || (waiters[0] ? waiters[0].id : null);
+let customCategories = JSON.parse(localStorage.getItem("krisha_custom_cats_v3")) || {kitchen:[],bar:[],hookah:[]};
+if(!customCategories.kitchen) customCategories.kitchen=[];
+if(!customCategories.bar) customCategories.bar=[];
+if(!customCategories.hookah) customCategories.hookah=[];
+let menu = JSON.parse(localStorage.getItem("krisha_menu")) || JSON.parse(JSON.stringify(DEFAULT_MENU));
+let waiters = JSON.parse(localStorage.getItem("krisha_waiters")) || JSON.parse(JSON.stringify(DEFAULT_WAITERS));
+let orders = JSON.parse(localStorage.getItem("krisha_orders")) || [];
+let activeWaiterId = localStorage.getItem("krisha_active_waiter") || (waiters[0] ? waiters[0].id : null);
 let cart = [];
-let currentDeptFilter = 'all';
+let currentDeptFilter = "all";
+let currentCatFilter = "all";
 let currentStatsWaiterId = null;
-
-// Синхронизация
-let syncUrl = localStorage.getItem('krisha_sync_url') || '';
-let localUpdatedAt = Number(localStorage.getItem('krisha_updatedAt') || 0);
+let syncUrl = localStorage.getItem("krisha_sync_url") || "";
+let localUpdatedAt = Number(localStorage.getItem("krisha_updatedAt") || 0);
 let syncTimer = null;
 
-function saveStorage() {
-  localStorage.setItem('krisha_menu', JSON.stringify(menu));
-  localStorage.setItem('krisha_waiters', JSON.stringify(waiters));
-  localStorage.setItem('krisha_orders', JSON.stringify(orders));
-  localStorage.setItem('krisha_active_waiter', activeWaiterId || '');
+function saveStorage(){
+  localStorage.setItem("krisha_menu",JSON.stringify(menu));
+  localStorage.setItem("krisha_waiters",JSON.stringify(waiters));
+  localStorage.setItem("krisha_orders",JSON.stringify(orders));
+  localStorage.setItem("krisha_active_waiter",activeWaiterId||"");
+  localStorage.setItem("krisha_custom_cats_v3",JSON.stringify(customCategories));
 }
 
-function todayStr() {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+// ================= СМЕНА 10:00–02:00 =================
+function getBusinessDate(d = new Date()){
+  const dt = new Date(d.getTime());
+  if(dt.getHours() < 2) dt.setDate(dt.getDate() - 1);
+  return dt.getFullYear() + "-" + String(dt.getMonth()+1).padStart(2,"0") + "-" + String(dt.getDate()).padStart(2,"0");
+}
+function formatDateRu(iso){
+  if(!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+  const [y,m,d] = iso.split("-");
+  return `${d}.${m}.${y}`;
+}
+function shiftLabel(){ return `Смена ${formatDateRu(getBusinessDate())} (10:00–02:00)`; }
+function setSyncStatus(text,color){
+  const el=document.getElementById("syncStatus");
+  if(!el)return; el.textContent=text; el.style.color=color||"#f59e0b";
+}
+function deptLabel(dept){
+  if(dept==="kitchen") return "Кухня";
+  if(dept==="hookah") return "Кальяны";
+  return "Бар";
+}
+function deptIcon(dept){
+  if(dept==="kitchen") return "🍳";
+  if(dept==="hookah") return "💨";
+  return "🍹";
 }
 
-function setSyncStatus(text, color) {
-  const el = document.getElementById('syncStatus');
-  if (!el) return;
-  el.textContent = text;
-  el.style.color = color || '#f59e0b';
+// ================= РАСЧЁТЫ =================
+function calcItems(items){
+  let k=0,b=0,h=0;
+  (items||[]).forEach(it=>{
+    const sum = (it.price||0) * (it.qty||0);
+    if(it.dept==="hookah") h+=sum;
+    else if(it.dept==="bar") b+=sum;
+    else k+=sum;
+  });
+  return {k,b,h,total:k+b+h};
 }
 
-function normalizeSyncUrl(raw) {
-  let u = (raw || '').trim();
-  if (!u) return '';
-  if (u.includes('firebaseio.com') || u.includes('firebasedatabase.app')) {
-    u = u.replace(/\/+$/, '');
-    if (!u.endsWith('.json')) u += '/krisha_state.json';
+// ================= МИГРАЦИЯ =================
+function guessCatByName(name){
+  const n=(name||"").toLowerCase();
+  if(n.includes("кальян")) return {cat:"Кальяны",dept:"hookah"};
+  if(n.includes("добрый лимон")||n.includes("добрый апельсин")) return {cat:"Напитки",dept:"bar"};
+  if(n.includes("акция")||n.includes("сангрия графин")) return {cat:"Коктейли",dept:"bar"};
+  if(n.includes("виски")||n.includes("дюарс")) return {cat:"Крепкий алкоголь",dept:"bar"};
+  if(n.includes("красное бутылка")) return {cat:"Вино красное",dept:"bar"};
+  if(n.includes("ежевичное вино бутылка")) return {cat:"Вино розовое",dept:"bar"};
+  if(n.includes("белое бутылка")||n.includes("рислинг бутылка")) return {cat:"Вино белое",dept:"bar"};
+  if(n.includes("меландже бутылка")) return {cat:"Вино игристое",dept:"bar"};
+  if(n.includes("милкшейк")) return {cat:"Милкшейки",dept:"bar"};
+  if(n.includes("смузи")) return {cat:"Смузи",dept:"bar"};
+  if(n.includes("лонг ролл")) return {cat:"Лонг роллы",dept:"kitchen"};
+  if(n.includes("горяч")&&n.includes("ролл")) return {cat:"Горячие роллы",dept:"kitchen"};
+  if(n.includes("римская пицца")) return {cat:"Римская пицца",dept:"kitchen"};
+  if(n.includes("гарнир")) return {cat:"Гарниры",dept:"kitchen"};
+  if(n.includes("пицца")||n.includes("пепперони")||n.includes("маргарита")||n.includes("4 сыра")) return {cat:"Пицца",dept:"kitchen"};
+  if(n.includes("ролл")||n.includes("филадельфия")||n.includes("канада")||n.includes("аризона")||n.includes("хосомаки")||n.includes("никкей")||n.includes("терияки чикен")||n.includes("сливочная креветка")||n.includes("по-азиатски")||n.includes("краб в соусе")) return {cat:"Роллы",dept:"kitchen"};
+  if(n.includes("том ям")||n.includes("рамен")||n.includes("борщ")) return {cat:"Супы",dept:"kitchen"};
+  if(n.includes("цезарь")||n.includes("салат")||n.includes("руккола")||n.includes("греческий")||n.includes("поке")||n.includes("ростбифом")||n.includes("страчателлой")) return {cat:"Салаты",dept:"kitchen"};
+  if(n.includes("соус")) return {cat:"Соусы",dept:"kitchen"};
+  if(n.includes("детям")) return {cat:"Детям",dept:"kitchen"};
+  if(n.includes("паста")||n.includes("лапша")||n.includes("карбонара")||n.includes("шницель")||n.includes("шашлык")||n.includes("пельмен")) return {cat:"Паста и горячее",dept:"kitchen"};
+  if(n.includes("плато")||n.includes("закусок")||n.includes("наггетсы")||n.includes("гренки")||n.includes("картофель фри")) return {cat:"Закуски",dept:"kitchen"};
+  if(n.includes("лимонад")||n.includes("шейх")||n.includes("тропик")||n.includes("дрейк")||n.includes("космо")||n.includes("love")||n.includes("данон")||n.includes("камау")||n.includes("маракуйя")||n.includes("арбуз")||n.includes("джинжер")||n.includes("крем-сода")||n.includes("мохито лайт")) return {cat:"Лимонады и авторские",dept:"bar"};
+  if(n.includes("вино")||n.includes("мартини")||n.includes("просекко")||n.includes("ламбруско")||n.includes("кава")||n.includes("шато")||n.includes("меландже")||n.includes("шардоне")||n.includes("совиньон")||n.includes("рислинг")||n.includes("карменер")||n.includes("кинзд")||n.includes("цинандали")||n.includes("цвайгель")||n.includes("альбариньо")||n.includes("мамико")||n.includes("винью верде")||n.includes("пино")) return {cat:"Вино белое",dept:"bar"};
+  if(n.includes("водка")||n.includes("бурбон")||n.includes("джин")||n.includes("ром ")||n.includes("бренди")||n.includes("коньяк")||n.includes("текила")||n.includes("вермут")||n.includes("биттер")||n.includes("ягер")||n.includes("ликер")||n.includes("наливка")||n.includes("сет из наливок")||n.includes("апероль")||n.includes("кампари")||n.includes("сарти роза")||n.includes("тундра")) return {cat:"Крепкий алкоголь",dept:"bar"};
+  if(n.includes("спритц")||n.includes("тоник")||n.includes("сангрия")||n.includes("либре")||n.includes("негрони")||n.includes("колада")||n.includes("мохито")||n.includes("май тай")||n.includes("айленд")||n.includes("русский")||n.includes("мул")||n.includes("кристофф")||n.includes("бабл")) return {cat:"Коктейли",dept:"bar"};
+  if(n.includes("чай")||n.includes("кофе")||n.includes("люйча")||n.includes("жасмин")||n.includes("дянь")||n.includes("габа")||n.includes("гуань")||n.includes("хун пао")||n.includes("облепиха")||n.includes("ежевика")||n.includes("иван-чай")||n.includes("травяной сбор")||n.includes("эспрессо")||n.includes("американо")||n.includes("капучино")||n.includes("латте")||n.includes("какао")||n.includes("раф")) return {cat:"Чай и кофе",dept:"bar"};
+  if(n.includes("пиво")||n.includes("хеллес")||n.includes("крушовице")||n.includes("мэйзон")||n.includes("ара")||n.includes("амнезия")||n.includes("прачечная")) return {cat:"Пиво и сидр",dept:"bar"};
+  if(n.includes("добрый")||n.includes("бонаква")||n.includes("лапочка")||n.includes("квас")||n.includes("бёрн")||n.includes("морс")||n.includes("сок")) return {cat:"Напитки",dept:"bar"};
+  return null;
+}
+
+function migrateData(){
+  let changed=false;
+  if(!Array.isArray(waiters)||waiters.length===0){ waiters=JSON.parse(JSON.stringify(DEFAULT_WAITERS)); changed=true; }
+
+  // Меню: кальяны в отдельный dept
+  menu.forEach(it=>{
+    if(!it.dept) it.dept="kitchen";
+    if(it.cat==="Кальяны" || /кальян/i.test(it.name||"")){ it.dept="hookah"; it.cat="Кальяны"; changed=true; }
+    if(it.dept==="hookah" && it.cat!=="Кальяны"){ it.cat="Кальяны"; changed=true; }
+    const c=(it.cat||"").trim();
+    if(!c||c==="Другое"||c==="Разное"||c==="Лимонады и смузи"){
+      if(c==="Лимонады и смузи"){
+        const n=(it.name||"").toLowerCase();
+        if(n.includes("милкшейк")) it.cat="Милкшейки";
+        else if(n.includes("смузи")) it.cat="Смузи";
+        else it.cat="Лимонады и авторские";
+      } else {
+        const g=guessCatByName(it.name);
+        it.cat=g?g.cat:(it.dept==="bar"?"Напитки":"Закуски");
+        if(g&&g.dept) it.dept=g.dept;
+      }
+      changed=true;
+    }
+    if(it.cat==="Роллы" && /горячий ролл/i.test(it.name)){ it.cat="Горячие роллы"; changed=true; }
+    if(it.cat==="Пицца" && /римская пицца/i.test(it.name)){ it.cat="Римская пицца"; changed=true; }
+    if(it.cat==="Паста и горячее" && /^гарнир:/i.test(it.name)){ it.cat="Гарниры"; changed=true; }
+  });
+
+  const hasLong=menu.some(m=>m.cat==="Лонг роллы"||/лонг ролл/i.test(m.name||""));
+  if(!hasLong){
+    const longs=DEFAULT_MENU.filter(m=>m.cat==="Лонг роллы");
+    const ex=new Set(menu.map(m=>(m.name||"").toLowerCase()));
+    longs.forEach(l=>{ if(!ex.has(l.name.toLowerCase())) menu.push(JSON.parse(JSON.stringify(l))); });
+    changed=true;
+  }
+
+  // Заказы: поля paid, deleted, hookahTotal, updatedAt, дата смены
+  orders.forEach(o=>{
+    if(typeof o.deleted!=="boolean"){ o.deleted=false; changed=true; }
+    if(typeof o.paid!=="boolean"){ o.paid=true; o.paidAt=o.paidAt||""; changed=true; }
+    if(!o.updatedAt){ o.updatedAt=o.createdAt||0; changed=true; }
+
+    const calc=calcItems(o.items);
+    if(typeof o.hookahTotal!=="number"){
+      o.hookahTotal=calc.h;
+      changed=true;
+    }
+    if(typeof o.kitchenTotal!=="number" || typeof o.barTotal!=="number" || typeof o.total!=="number"){
+      o.kitchenTotal=calc.k; o.barTotal=calc.b; o.total=calc.total;
+      changed=true;
+    } else if(calc.h>0 && (o.hookahTotal||0)===0){
+      o.hookahTotal=calc.h;
+      o.total=o.kitchenTotal+o.barTotal+o.hookahTotal;
+      changed=true;
+    } else {
+      o.total=(o.kitchenTotal||0)+(o.barTotal||0)+(o.hookahTotal||0);
+    }
+
+    if(o.date && /^\d{4}-\d{2}-\d{2}$/.test(o.date)){
+      const h=parseInt((o.timestamp||"12:00").split(":")[0],10);
+      if(h>=0 && h<2){
+        const p=o.date.split("-").map(Number);
+        const d=new Date(p[0],p[1]-1,p[2]); d.setDate(d.getDate()-1);
+        const nd=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+        if(nd!==o.date){ o.date=nd; changed=true; }
+      }
+    }
+  });
+
+  // Категории
+  menu.forEach(it=>{
+    const d = (it.dept==="bar"||it.dept==="hookah") ? it.dept : "kitchen";
+    if(it.cat && !DEFAULT_CATS[d].includes(it.cat) && !customCategories[d].includes(it.cat)){
+      customCategories[d].push(it.cat); changed=true;
+    }
+  });
+  ["Милкшейки","Смузи","Лимонады и авторские"].forEach(c=>{
+    if(!DEFAULT_CATS.bar.includes(c)&&!customCategories.bar.includes(c)){ customCategories.bar.push(c); changed=true; }
+  });
+  ["Лонг роллы","Горячие роллы","Римская пицца","Гарниры"].forEach(c=>{
+    if(!DEFAULT_CATS.kitchen.includes(c)&&!customCategories.kitchen.includes(c)){ customCategories.kitchen.push(c); changed=true; }
+  });
+  if(!DEFAULT_CATS.hookah.includes("Кальяны")&&!customCategories.hookah.includes("Кальяны")){
+    customCategories.hookah.push("Кальяны"); changed=true;
+  }
+  if(changed) saveStorage();
+  return changed;
+}
+migrateData();
+
+function getCategoriesForDept(dept){
+  const d = (dept==="bar"||dept==="hookah") ? dept : "kitchen";
+  const base=[...DEFAULT_CATS[d]];
+  const extra=[...(customCategories[d]||[])];
+  const fromMenu=menu.filter(m=>m.dept===d).map(m=>m.cat).filter(Boolean);
+  return Array.from(new Set([...base,...extra,...fromMenu]));
+}
+function getAllCategories(){
+  return {
+    kitchen:getCategoriesForDept("kitchen"),
+    bar:getCategoriesForDept("bar"),
+    hookah:getCategoriesForDept("hookah")
+  };
+}
+
+// ================= ОБЛАКО =================
+function normalizeSyncUrl(raw){
+  let u=(raw||"").trim(); if(!u)return "";
+  u=u.replace(/\/+$/,"");
+  if(u.includes("firebaseio.com")||u.includes("firebasedatabase.app")){
+    if(!u.endsWith(".json")) u+="/krisha_state.json";
   }
   return u;
 }
-
-function getShareLink() {
-  if (!syncUrl) return '';
-  return location.origin + location.pathname + '?sync=' + encodeURIComponent(syncUrl);
+function getShareLink(){
+  if(!syncUrl)return "";
+  return location.origin+location.pathname+"?sync="+encodeURIComponent(syncUrl);
 }
-
-function updateShareLinkUI() {
-  const urlInput = document.getElementById('syncUrlInput');
-  const shareInput = document.getElementById('shareLinkInput');
-  if (urlInput) urlInput.value = syncUrl || '';
-  if (shareInput) shareInput.value = getShareLink();
+function updateShareLinkUI(){
+  const urlInput=document.getElementById("syncUrlInput");
+  const shareInput=document.getElementById("shareLinkInput");
+  if(urlInput) urlInput.value=syncUrl||"";
+  if(shareInput) shareInput.value=getShareLink();
 }
-
-async function createCloudRoom() {
-  setSyncStatus('⏳ Создаём общую базу...', '#f59e0b');
-  try {
-    const payload = { updatedAt: Date.now(), menu, waiters, orders };
-    const res = await fetch('https://jsonblob.com/api/jsonBlob', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok && res.status !== 201) throw new Error('HTTP ' + res.status);
-    const loc = res.headers.get('Location') || res.headers.get('location');
-    const xid = res.headers.get('X-jsonblob');
-    let blobUrl = loc || (xid ? 'https://jsonblob.com/api/jsonBlob/' + xid : '');
-    if (!blobUrl) throw new Error('Сервер не вернул ссылку');
-    blobUrl = blobUrl.replace(/^http:/, 'https:');
-    syncUrl = blobUrl;
-    localUpdatedAt = payload.updatedAt;
-    localStorage.setItem('krisha_sync_url', syncUrl);
-    localStorage.setItem('krisha_updatedAt', String(localUpdatedAt));
-    updateShareLinkUI();
-    setSyncStatus('🟢 Общая база подключена', '#22c55e');
-    alert('Общая база создана!\n\nСкопируйте ссылку для официантов ниже и отправьте им. Все телефоны будут видеть одни и те же заказы.');
-  } catch (e) {
-    setSyncStatus('🔴 Ошибка создания облака', '#ef4444');
-    alert('Не удалось создать облако автоматически (возможно, сеть блокирует сервис). Попробуйте ещё раз или используйте ссылку Firebase.');
+function connectCloudManual(){
+  const input=document.getElementById("syncUrlInput");
+  const norm=normalizeSyncUrl(input?input.value:"");
+  if(!norm){ alert("Вставьте ссылку Firebase"); return; }
+  syncUrl=norm; localStorage.setItem("krisha_sync_url",syncUrl);
+  updateShareLinkUI();
+  pullCloud(true).then(()=>pushCloud());
+}
+function copyShareLink(){
+  const link=getShareLink();
+  if(!link){ alert("Сначала подключите общую базу"); return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(()=>alert("Ссылка скопирована!")).catch(fallback);
+  } else fallback();
+  function fallback(){
+    const inp=document.getElementById("shareLinkInput"); inp.select();
+    try{ document.execCommand("copy"); alert("Ссылка скопирована!"); }catch(e){ alert("Скопируйте вручную"); }
   }
 }
-
-function connectCloudManual() {
-  const input = document.getElementById('syncUrlInput');
-  const raw = input ? input.value : '';
-  const norm = normalizeSyncUrl(raw);
-  if (!norm) { alert('Вставьте ссылку на базу (Firebase или jsonblob)'); return; }
-  syncUrl = norm;
-  localStorage.setItem('krisha_sync_url', syncUrl);
-  updateShareLinkUI();
-  pullCloud(true).then(() => pushCloud());
-}
-
-function copyShareLink() {
-  const link = getShareLink();
-  if (!link) { alert('Сначала создайте или подключите общую базу'); return; }
-  navigator.clipboard?.writeText(link).then(() => {
-    alert('Ссылка для официантов скопирована!');
-  }).catch(() => {
-    const inp = document.getElementById('shareLinkInput');
-    inp.select();
-    document.execCommand('copy');
-    alert('Ссылка скопирована!');
-  });
-}
-
-async function pushCloud() {
-  if (!syncUrl) return false;
-  setSyncStatus('⏳ Сохранение в облако...', '#f59e0b');
-  const payload = { updatedAt: Date.now(), menu, waiters, orders };
-  localUpdatedAt = payload.updatedAt;
-  localStorage.setItem('krisha_updatedAt', String(localUpdatedAt));
-  try {
-    const res = await fetch(syncUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    setSyncStatus('🟢 Сохранено в облако', '#22c55e');
+async function pushCloud(){
+  if(!syncUrl)return false;
+  setSyncStatus("⏳ Сохранение в облако...","#f59e0b");
+  const payload={updatedAt:Date.now(),menu,waiters,orders,customCategories};
+  localUpdatedAt=payload.updatedAt;
+  localStorage.setItem("krisha_updatedAt",String(localUpdatedAt));
+  try{
+    const res=await fetch(syncUrl,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    setSyncStatus("🟢 Сохранено в облако","#22c55e");
     return true;
-  } catch (e) {
-    setSyncStatus('🔴 Ошибка сети (сохранено локально)', '#ef4444');
+  }catch(e){
+    setSyncStatus("🔴 Ошибка сети (локально)","#ef4444");
     return false;
   }
 }
-
-async function pullCloud(showMsg) {
-  if (!syncUrl) {
-    if (showMsg) alert('Общая база ещё не подключена. Нажмите «Создать общую базу» или вставьте ссылку Firebase.');
-    return;
-  }
-  try {
-    const res = await fetch(syncUrl + (syncUrl.includes('?') ? '&' : '?') + '_t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data && data.updatedAt) {
-      if (data.updatedAt > localUpdatedAt || showMsg) {
-        if (data.menu) menu = data.menu;
-        if (data.waiters) waiters = data.waiters;
-        if (data.orders) orders = data.orders;
-        localUpdatedAt = data.updatedAt;
-        localStorage.setItem('krisha_menu', JSON.stringify(menu));
-        localStorage.setItem('krisha_waiters', JSON.stringify(waiters));
-        localStorage.setItem('krisha_orders', JSON.stringify(orders));
-        localStorage.setItem('krisha_updatedAt', String(localUpdatedAt));
-        if (!waiters.find(w => w.id === activeWaiterId)) activeWaiterId = waiters[0] ? waiters[0].id : null;
+function mergeOrdersByID(localArr, cloudArr){
+  const map=new Map();
+  (localArr||[]).forEach(o=>map.set(o.id,o));
+  (cloudArr||[]).forEach(o=>{
+    const ex=map.get(o.id);
+    if(!ex) map.set(o.id,o);
+    else map.set(o.id, (o.updatedAt||0)>=(ex.updatedAt||0)?o:ex);
+  });
+  return Array.from(map.values());
+}
+async function pullCloud(showMsg){
+  if(!syncUrl){ if(showMsg) alert("Общая база ещё не подключена."); return; }
+  try{
+    const res=await fetch(syncUrl+(syncUrl.includes("?")?"&":"?")+"_t="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    if(data&&data.updatedAt){
+      if(data.updatedAt>localUpdatedAt||showMsg){
+        if(data.menu) menu=data.menu;
+        if(data.waiters) waiters=data.waiters;
+        if(data.customCategories) customCategories=data.customCategories;
+        if(!customCategories.hookah) customCategories.hookah=[];
+        if(data.orders) orders=mergeOrdersByID(orders,data.orders);
+        localUpdatedAt=data.updatedAt;
+        migrateData();
+        localStorage.setItem("krisha_updatedAt",String(localUpdatedAt));
+        if(!waiters.find(w=>w.id===activeWaiterId)) activeWaiterId=waiters[0]?waiters[0].id:null;
         refreshAllUI();
-        setSyncStatus('🟢 Синхронизировано', '#22c55e');
-        if (showMsg) alert('Данные обновлены из облака!');
+        setSyncStatus("🟢 Синхронизировано","#22c55e");
+        if(showMsg) alert("Данные обновлены из облака!");
       }
-    } else {
-      await pushCloud();
-    }
-  } catch (e) {
-    setSyncStatus('🔴 Нет связи с облаком', '#ef4444');
-    if (showMsg) alert('Не удалось получить данные из облака. Проверьте интернет.');
+    }else await pushCloud();
+  }catch(e){
+    setSyncStatus("🔴 Нет связи с облаком","#ef4444");
+    if(showMsg) alert("Не удалось получить данные из облака.");
   }
 }
-
-function refreshAllUI() {
-  renderWaiters();
-  renderMenu();
-  updateMiniTotals();
-  if (document.getElementById('cartModal').classList.contains('open')) renderCart();
-  if (document.getElementById('waiterModal').classList.contains('open')) renderWaiterStats();
-  if (document.getElementById('managerModal').classList.contains('open')) renderManager();
-  if (document.getElementById('editorModal').classList.contains('open')) {
-    renderEditorMenu();
-    renderEditorWaiters();
-    updateShareLinkUI();
+function refreshAllUI(){
+  renderWaiters(); renderCatTabs(); renderMenu(); updateMiniTotals();
+  if(document.getElementById("cartModal").classList.contains("open")) renderCart();
+  if(document.getElementById("waiterModal").classList.contains("open")) renderWaiterStats();
+  if(document.getElementById("managerModal").classList.contains("open")) renderManager();
+  if(document.getElementById("editorModal").classList.contains("open")){
+    renderEditorMenu(); renderEditorWaiters(); updateNewItemCatOptions(); updateShareLinkUI();
   }
 }
 
 // ================= ОФИЦИАНТЫ =================
-function renderWaiters() {
-  const bar = document.getElementById('waitersBar');
-  bar.innerHTML = '';
-  waiters.forEach(w => {
-    const chip = document.createElement('div');
-    chip.className = 'waiter-chip' + (w.id === activeWaiterId ? ' active' : '');
-    chip.innerHTML = `<span class="dot"></span>${w.name}`;
-    let pressTimer = null;
-    let longPressed = false;
-    const startPress = () => {
-      longPressed = false;
-      pressTimer = setTimeout(() => { longPressed = true; openWaiterStats(w.id); }, 550);
-    };
-    const endPress = () => {
-      clearTimeout(pressTimer);
-      if (!longPressed) {
-        activeWaiterId = w.id;
-        saveStorage();
-        renderWaiters();
-        updateMiniTotals();
-      }
-    };
-    chip.addEventListener('pointerdown', startPress);
-    chip.addEventListener('pointerup', endPress);
-    chip.addEventListener('pointerleave', () => clearTimeout(pressTimer));
-    chip.addEventListener('contextmenu', e => e.preventDefault());
+function renderWaiters(){
+  const bar=document.getElementById("waitersBar"); bar.innerHTML="";
+  waiters.forEach(w=>{
+    const chip=document.createElement("div");
+    chip.className="waiter-chip"+(w.id===activeWaiterId?" active":"");
+    chip.innerHTML=`<span class="dot"></span>${w.name}`;
+    let timer=null,longPressed=false;
+    const start=()=>{ longPressed=false; timer=setTimeout(()=>{ longPressed=true; openWaiterStats(w.id); },550); };
+    const end=()=>{ clearTimeout(timer); if(!longPressed){ activeWaiterId=w.id; saveStorage(); renderWaiters(); updateMiniTotals(); } };
+    chip.addEventListener("pointerdown",start);
+    chip.addEventListener("pointerup",end);
+    chip.addEventListener("pointerleave",()=>clearTimeout(timer));
+    chip.addEventListener("contextmenu",e=>e.preventDefault());
     bar.appendChild(chip);
   });
 }
 
 // ================= МЕНЮ =================
-function setDept(dept, btn) {
-  currentDeptFilter = dept;
-  document.querySelectorAll('.dept-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderMenu();
+function setDept(dept,btn){
+  currentDeptFilter=dept; currentCatFilter="all";
+  document.querySelectorAll(".dept-tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCatTabs(); renderMenu();
 }
-
-function renderMenu() {
-  const list = document.getElementById('menuList');
-  const q = document.getElementById('searchInput').value.toLowerCase().trim();
-  list.innerHTML = '';
-  let lastCat = '';
-  const filtered = menu.filter(item => {
-    if (currentDeptFilter !== 'all' && item.dept !== currentDeptFilter) return false;
-    if (q && !(item.name.toLowerCase().includes(q) || (item.desc||'').toLowerCase().includes(q))) return false;
+function setCatFilter(cat){ currentCatFilter=cat; renderCatTabs(); renderMenu(); }
+function renderCatTabs(){
+  const bar=document.getElementById("catTabs"); if(!bar)return;
+  const q=document.getElementById("searchInput").value.trim();
+  bar.innerHTML="";
+  if(q){ bar.style.display="none"; return; }
+  bar.style.display="flex";
+  let cats=[];
+  if(currentDeptFilter==="all"){
+    const all=getAllCategories();
+    cats=[
+      ...all.kitchen.map(c=>({c,d:"kitchen"})),
+      ...all.bar.map(c=>({c,d:"bar"})),
+      ...all.hookah.map(c=>({c,d:"hookah"}))
+    ];
+  } else {
+    cats=getCategoriesForDept(currentDeptFilter).map(c=>({c,d:currentDeptFilter}));
+  }
+  const withItems=cats.filter(x=>menu.some(m=>m.dept===x.d&&m.cat===x.c));
+  const allBtn=document.createElement("button");
+  allBtn.className="cat-tab"+(currentCatFilter==="all"?" active":"");
+  allBtn.textContent="Все категории";
+  allBtn.onclick=()=>setCatFilter("all");
+  bar.appendChild(allBtn);
+  withItems.forEach(x=>{
+    const btn=document.createElement("button");
+    btn.className="cat-tab"+(currentCatFilter===x.c?" active":"");
+    btn.textContent=deptIcon(x.d)+" "+x.c;
+    btn.onclick=()=>setCatFilter(x.c);
+    bar.appendChild(btn);
+  });
+}
+function itemMatchesSearch(item,words){
+  if(words.length===0)return true;
+  const hay=((item.name||"")+" "+(item.desc||"")+" "+(item.cat||"")).toLowerCase();
+  return words.every(w=>hay.includes(w));
+}
+function renderMenu(){
+  const list=document.getElementById("menuList");
+  const q=document.getElementById("searchInput").value.toLowerCase().trim();
+  const words=q.split(/\s+/).filter(Boolean);
+  list.innerHTML="";
+  const effectiveCat=words.length>0?"all":currentCatFilter;
+  const filtered=menu.filter(item=>{
+    if(currentDeptFilter!=="all"&&item.dept!==currentDeptFilter)return false;
+    if(effectiveCat!=="all"&&item.cat!==effectiveCat)return false;
+    if(!itemMatchesSearch(item,words))return false;
     return true;
   });
-  if (filtered.length === 0) {
-    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;">Ничего не найдено</p>';
+  if(filtered.length===0){
+    list.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Ничего не найдено</p>';
     return;
   }
-  filtered.forEach(item => {
-    const catKey = (item.dept === 'kitchen' ? '🍳 ' : '🍹 ') + item.cat;
-    if (catKey !== lastCat) {
-      const h = document.createElement('div');
-      h.className = 'cat-title';
-      h.textContent = catKey;
-      list.appendChild(h);
-      lastCat = catKey;
-    }
-    const div = document.createElement('div');
-    div.className = 'menu-item';
-    div.innerHTML = `
-      <div class="item-info">
-        <div class="item-name">${item.name} <span class="badge-dept ${item.dept==='kitchen'?'badge-k':'badge-b'}">${item.dept==='kitchen'?'Кухня':'Бар'}</span></div>
-        ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
-      </div>
-      <div class="item-right">
-        <span class="item-price">${item.price} ₽</span>
-        <button class="add-btn" onclick="addToCart(${item.id})">+</button>
-      </div>
-    `;
-    list.appendChild(div);
+  const ordered=[];
+  const allCats=getAllCategories();
+  const push=(dept,cat)=>{ if(!ordered.some(x=>x.dept===dept&&x.cat===cat)) ordered.push({dept,cat}); };
+  if(currentDeptFilter==="all"||currentDeptFilter==="kitchen") allCats.kitchen.forEach(c=>push("kitchen",c));
+  if(currentDeptFilter==="all"||currentDeptFilter==="bar") allCats.bar.forEach(c=>push("bar",c));
+  if(currentDeptFilter==="all"||currentDeptFilter==="hookah") allCats.hookah.forEach(c=>push("hookah",c));
+  filtered.forEach(it=>push(it.dept,it.cat));
+
+  ordered.forEach(({dept,cat})=>{
+    const items=filtered.filter(it=>it.dept===dept&&it.cat===cat);
+    if(items.length===0)return;
+    const h=document.createElement("div");
+    h.className="cat-title";
+    h.innerHTML=`${deptIcon(dept)} ${deptLabel(dept)} • ${cat} <span class="cat-count">${items.length} шт.</span>`;
+    list.appendChild(h);
+    items.forEach(item=>{
+      const div=document.createElement("div");
+      div.className="menu-item";
+      div.innerHTML=`
+        <div class="item-info">
+          <div class="item-name">${item.name}</div>
+          ${item.desc?`<div class="item-desc">${item.desc}</div>`:""}
+        </div>
+        <div class="item-right">
+          <span class="item-price">${item.price>0?item.price+" ₽":"— ₽"}</span>
+          <button class="add-btn" onclick="addToCart(${item.id})">+</button>
+        </div>`;
+      list.appendChild(div);
+    });
   });
 }
 
 // ================= КОРЗИНА =================
-function addToCart(id) {
-  const item = menu.find(m => m.id === id);
-  if (!item) return;
-  const existing = cart.find(c => c.id === id);
-  if (existing) existing.qty += 1;
-  else cart.push({id: item.id, name: item.name, price: item.price, dept: item.dept, qty: 1, comment: ''});
-  updateMiniTotals();
-  renderCart();
+function addToCart(id){
+  const item=menu.find(m=>m.id===id); if(!item)return;
+  if(!item.price||item.price<=0){ alert("У этой позиции не указана цена. Отредактируйте в ⚙️ Меню."); return; }
+  const ex=cart.find(c=>c.id===id);
+  if(ex) ex.qty+=1;
+  else cart.push({id:item.id,name:item.name,price:item.price,dept:item.dept,cat:item.cat,qty:1,comment:""});
+  updateMiniTotals(); renderCart();
 }
-
-function updateMiniTotals() {
-  let k = 0, b = 0, count = 0;
-  cart.forEach(c => {
-    const sum = c.price * c.qty;
-    if (c.dept === 'kitchen') k += sum; else b += sum;
-    count += c.qty;
-  });
-  document.getElementById('miniKitchen').textContent = k;
-  document.getElementById('miniBar').textContent = b;
-  document.getElementById('miniTotal').textContent = k + b;
-  document.getElementById('cartCount').textContent = count;
-  const w = waiters.find(x => x.id === activeWaiterId);
-  document.getElementById('cartWaiterLabel').textContent = w ? `(${w.name})` : '(не выбран)';
+function updateMiniTotals(){
+  const {k,b,h,total}=calcItems(cart);
+  let count=0; cart.forEach(c=>count+=c.qty);
+  document.getElementById("miniKitchen").textContent=k;
+  document.getElementById("miniBar").textContent=b;
+  document.getElementById("miniHookah").textContent=h;
+  document.getElementById("miniTotal").textContent=total;
+  document.getElementById("cartCount").textContent=count;
+  const w=waiters.find(x=>x.id===activeWaiterId);
+  document.getElementById("cartWaiterLabel").textContent=w?`(${w.name})`:"(не выбран)";
 }
-
-function openCart() {
-  updateMiniTotals();
-  renderCart();
-  document.getElementById('cartModal').classList.add('open');
+function openCart(){
+  updateMiniTotals(); renderCart();
+  document.getElementById("cartShiftNote").textContent="После сохранения заказ попадёт в выручку только после отметки менеджером «Оплачено». "+shiftLabel();
+  document.getElementById("cartModal").classList.add("open");
 }
-
-function renderCart() {
-  const body = document.getElementById('cartBody');
-  body.innerHTML = '';
-  if (cart.length === 0) {
-    body.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;">Заказ пуст. Добавьте блюда из меню.</p>';
-  }
-  let k = 0, b = 0;
-  cart.forEach((c, idx) => {
-    const sum = c.price * c.qty;
-    if (c.dept === 'kitchen') k += sum; else b += sum;
-    const div = document.createElement('div');
-    div.className = 'cart-item';
-    div.innerHTML = `
+function renderCart(){
+  const body=document.getElementById("cartBody"); body.innerHTML="";
+  if(cart.length===0) body.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Заказ пуст. Добавьте блюда из меню.</p>';
+  cart.forEach((c,idx)=>{
+    const s=c.price*c.qty;
+    const deptTxt = deptIcon(c.dept);
+    const div=document.createElement("div");
+    div.className="cart-item";
+    div.innerHTML=`
       <div class="cart-row">
         <div>
-          <div style="font-weight:600;font-size:14px">${c.name}</div>
-          <div style="font-size:12px;color:var(--muted)">${c.price} ₽ × ${c.qty} = <b>${sum} ₽</b></div>
+          <div style="font-weight:600;font-size:14px">${deptTxt} ${c.name}</div>
+          <div style="font-size:12px;color:var(--muted)">${c.price} ₽ × ${c.qty} = <b>${s} ₽</b></div>
         </div>
         <div class="qty-ctrl">
-          <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
           <span>${c.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
           <button class="qty-btn" style="background:var(--red)" onclick="removeCart(${idx})">✕</button>
         </div>
       </div>
-      <input class="comment-input" placeholder="Комментарий (без лука, острое и т.д.)" value="${c.comment.replace(/"/g,'&quot;')}" oninput="setComment(${idx}, this.value)">
-    `;
+      <input class="comment-input" placeholder="Комментарий (без лука, острое и т.д.)" value="${(c.comment||"").replace(/"/g,"&quot;")}" oninput="setComment(${idx},this.value)">`;
     body.appendChild(div);
   });
-  document.getElementById('cartKitchen').textContent = k;
-  document.getElementById('cartBar').textContent = b;
-  document.getElementById('cartTotal').textContent = k + b;
+  const {k,b,h,total}=calcItems(cart);
+  document.getElementById("cartKitchen").textContent=k;
+  document.getElementById("cartBar").textContent=b;
+  document.getElementById("cartHookah").textContent=h;
+  document.getElementById("cartTotal").textContent=total;
 }
+function changeQty(idx,d){ cart[idx].qty+=d; if(cart[idx].qty<=0)cart.splice(idx,1); renderCart(); updateMiniTotals(); }
+function removeCart(idx){ cart.splice(idx,1); renderCart(); updateMiniTotals(); }
+function setComment(idx,val){ cart[idx].comment=val; }
 
-function changeQty(idx, delta) {
-  cart[idx].qty += delta;
-  if (cart[idx].qty <= 0) cart.splice(idx, 1);
-  renderCart();
-  updateMiniTotals();
-}
-function removeCart(idx) {
-  cart.splice(idx, 1);
-  renderCart();
-  updateMiniTotals();
-}
-function setComment(idx, val) { cart[idx].comment = val; }
-
-async function saveOrder() {
-  if (cart.length === 0) { alert('Добавьте хотя бы одну позицию!'); return; }
-  if (!activeWaiterId) { alert('Выберите официанта вверху!'); return; }
-  if (syncUrl) {
-    setSyncStatus('⏳ Сверяем с облаком...', '#f59e0b');
-    await pullCloud(false);
-  }
-  const waiter = waiters.find(w => w.id === activeWaiterId);
-  let k = 0, b = 0;
-  cart.forEach(c => {
-    if (c.dept === 'kitchen') k += c.price * c.qty; else b += c.price * c.qty;
-  });
-  const order = {
-    id: 'o_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-    waiterId: activeWaiterId,
-    waiterName: waiter ? waiter.name : 'Неизвестно',
-    date: todayStr(),
-    timestamp: new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}),
-    items: JSON.parse(JSON.stringify(cart)),
-    kitchenTotal: k,
-    barTotal: b,
-    total: k + b
+async function saveOrder(){
+  if(cart.length===0){ alert("Добавьте хотя бы одну позицию!"); return; }
+  if(!activeWaiterId){ alert("Выберите официанта!"); return; }
+  if(syncUrl){ setSyncStatus("⏳ Сверяем с облаком...","#f59e0b"); await pullCloud(false); }
+  const waiter=waiters.find(w=>w.id===activeWaiterId);
+  const {k,b,h,total}=calcItems(cart);
+  const now=new Date();
+  const order={
+    id:"o_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+    waiterId:activeWaiterId,
+    waiterName:waiter?waiter.name:"Неизвестно",
+    date:getBusinessDate(now),
+    createdAt:now.getTime(),
+    updatedAt:now.getTime(),
+    timestamp:now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}),
+    items:JSON.parse(JSON.stringify(cart)),
+    kitchenTotal:k,
+    barTotal:b,
+    hookahTotal:h,
+    total:total,
+    deleted:false,
+    paid:false,
+    paidAt:""
   };
   orders.push(order);
   saveStorage();
-  if (syncUrl) await pushCloud();
-  cart = [];
-  updateMiniTotals();
-  renderCart();
-  closeModal('cartModal');
-  alert(`Заказ сохранён!\nОфициант: ${order.waiterName}\nКухня: ${k} ₽\nБар: ${b} ₽\nИтого: ${k+b} ₽`);
+  if(syncUrl) await pushCloud();
+  cart=[]; updateMiniTotals(); renderCart(); closeModal("cartModal");
+  alert(`Заказ отправлен!\nСтатус: ⏳ Ожидает оплаты\nСмена: ${formatDateRu(order.date)} (10:00–02:00)\nОфициант: ${order.waiterName}\nКухня: ${k} ₽ | Бар: ${b} ₽ | Кальяны: ${h} ₽\nИтого: ${total} ₽`);
+}
+
+// ================= ОПЛАТА / УДАЛЕНИЕ =================
+async function togglePaidOrder(orderId, paid){
+  if(syncUrl) await pullCloud(false);
+  const o=orders.find(x=>x.id===orderId); if(!o)return;
+  o.paid=paid;
+  o.paidAt=paid ? new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) : "";
+  o.updatedAt=Date.now();
+  saveStorage();
+  if(syncUrl) await pushCloud();
+  renderWaiterStats(); renderManager();
+}
+async function toggleDeleteOrder(orderId, deleted){
+  if(syncUrl) await pullCloud(false);
+  const o=orders.find(x=>x.id===orderId); if(!o)return;
+  o.deleted=deleted;
+  o.updatedAt=Date.now();
+  saveStorage();
+  if(syncUrl) await pushCloud();
+  renderWaiterStats(); renderManager();
+}
+
+// ================= КАРТОЧКА ЗАКАЗА =================
+function buildOrderCardHTML(o, showWaiter, allowPayBtn){
+  const del=!!o.deleted, paid=!!o.paid;
+  const h=o.hookahTotal||0;
+  let cls="order-card";
+  if(del) cls+=" order-deleted";
+  else if(paid) cls+=" order-paid";
+  else cls+=" order-unpaid";
+
+  let badge="";
+  if(del) badge='<span class="badge-deleted">УДАЛЁН</span>';
+  else if(paid) badge=`<span class="badge-paid">✅ ОПЛАЧЕНО${o.paidAt?" в "+o.paidAt:""}</span>`;
+  else badge='<span class="badge-unpaid">⏳ НЕ ОПЛАЧЕНО</span>';
+
+  const payBtns = allowPayBtn && !del ? (
+    paid
+      ? `<button class="btn-mini" onclick="togglePaidOrder('${o.id}',false)">↩️ Снять оплату</button>`
+      : `<button class="btn-mini btn-mini-green" onclick="togglePaidOrder('${o.id}',true)">✅ Отметить оплату</button>`
+  ) : "";
+
+  return `
+    <div class="${cls}">
+      <div class="order-meta">
+        <span>${formatDateRu(o.date)} в ${o.timestamp}${showWaiter?" • <b>"+o.waiterName+"</b>":""} • Итого: <b>${o.total} ₽</b> (К ${o.kitchenTotal} / Б ${o.barTotal} / Кал ${h})</span>
+        ${badge}
+      </div>
+      <div class="order-body-text">
+        ${o.items.map(i=>{
+          const ic = i.dept==="hookah"?"💨 ":i.dept==="bar"?"🍹 ":"🍳 ";
+          return `• ${ic}${i.name} ×${i.qty} = ${i.price*i.qty}₽ ${i.comment?`<i style="color:var(--accent)">[${i.comment}]</i>`:""}`;
+        }).join("<br>")}
+      </div>
+      <div class="order-actions">
+        ${payBtns}
+        ${del
+          ? `<button class="btn-mini btn-mini-green" onclick="toggleDeleteOrder('${o.id}',false)">↩️ Вернуть</button>`
+          : `<button class="btn-mini btn-mini-red" onclick="toggleDeleteOrder('${o.id}',true)">🗑 Удалить</button>`
+        }
+      </div>
+    </div>`;
 }
 
 // ================= СТАТИСТИКА ОФИЦИАНТА =================
-function openWaiterStats(waiterId) {
-  currentStatsWaiterId = waiterId;
-  const w = waiters.find(x => x.id === waiterId);
-  document.getElementById('waiterModalTitle').textContent = '👤 ' + (w ? w.name : 'Официант') + ' — статистика';
-  document.getElementById('waiterDate').value = todayStr();
+function openWaiterStats(waiterId){
+  currentStatsWaiterId=waiterId;
+  const w=waiters.find(x=>x.id===waiterId);
+  document.getElementById("waiterModalTitle").textContent="👤 "+(w?w.name:"Официант")+" — статистика";
+  document.getElementById("waiterDate").value=getBusinessDate();
   renderWaiterStats();
-  document.getElementById('waiterModal').classList.add('open');
+  document.getElementById("waiterModal").classList.add("open");
 }
+function renderWaiterStats(){
+  if(!currentStatsWaiterId)return;
+  const date=document.getElementById("waiterDate").value||getBusinessDate();
+  const list=orders.filter(o=>o.waiterId===currentStatsWaiterId&&o.date===date);
+  let k=0,b=0,h=0,uk=0,ub=0,uh=0;
+  list.forEach(o=>{
+    if(o.deleted)return;
+    const oh=o.hookahTotal||0;
+    if(o.paid){ k+=o.kitchenTotal; b+=o.barTotal; h+=oh; }
+    else { uk+=o.kitchenTotal; ub+=o.barTotal; uh+=oh; }
+  });
+  document.getElementById("wsKitchen").textContent=k+" ₽";
+  document.getElementById("wsBar").textContent=b+" ₽";
+  document.getElementById("wsHookah").textContent=h+" ₽";
+  document.getElementById("wsTotal").textContent=(k+b+h)+" ₽";
+  document.getElementById("wsUnpaidKitchen").textContent=uk+" ₽";
+  document.getElementById("wsUnpaidBar").textContent=ub+" ₽";
+  document.getElementById("wsUnpaidHookah").textContent=uh+" ₽";
+  document.getElementById("wsUnpaidTotal").textContent=(uk+ub+uh)+" ₽";
 
-function renderWaiterStats() {
-  const date = document.getElementById('waiterDate').value || todayStr();
-  const list = orders.filter(o => o.waiterId === currentStatsWaiterId && o.date === date);
-  let k = 0, b = 0;
-  list.forEach(o => { k += o.kitchenTotal; b += o.barTotal; });
-  document.getElementById('wsKitchen').textContent = k + ' ₽';
-  document.getElementById('wsBar').textContent = b + ' ₽';
-  document.getElementById('wsTotal').textContent = (k+b) + ' ₽';
-
-  const container = document.getElementById('waiterOrdersList');
-  container.innerHTML = list.length ? '' : '<p style="color:var(--muted);font-size:13px">Заказов за этот день нет</p>';
-  list.forEach(o => {
-    const div = document.createElement('div');
-    div.className = 'order-card';
-    div.innerHTML = `
-      <div class="meta">${o.date} в ${o.timestamp} • Итого: <b>${o.total} ₽</b> (Кухня ${o.kitchenTotal} / Бар ${o.barTotal})</div>
-      ${o.items.map(i => `• ${i.name} ×${i.qty} = ${i.price*i.qty}₽ ${i.comment ? `<i style="color:var(--accent)">[${i.comment}]</i>` : ''}`).join('<br>')}
-    `;
-    container.appendChild(div);
+  const cont=document.getElementById("waiterOrdersList");
+  cont.innerHTML=list.length?"":'<p style="color:var(--muted);font-size:13px">Заказов за эту смену нет</p>';
+  list.slice().reverse().forEach(o=>{
+    const d=document.createElement("div");
+    d.innerHTML=buildOrderCardHTML(o,false,false);
+    cont.appendChild(d.firstElementChild);
   });
 
-  // Выручка по дням для этого официанта
-  const wOrders = orders.filter(o => o.waiterId === currentStatsWaiterId);
-  const byDay = {};
-  wOrders.forEach(o => {
-    if (!byDay[o.date]) byDay[o.date] = {k:0,b:0};
-    byDay[o.date].k += o.kitchenTotal;
-    byDay[o.date].b += o.barTotal;
+  const wOrders=orders.filter(o=>o.waiterId===currentStatsWaiterId);
+  const byDay={};
+  wOrders.forEach(o=>{
+    if(!byDay[o.date])byDay[o.date]={k:0,b:0,h:0,pending:0};
+    if(!o.deleted){
+      const oh=o.hookahTotal||0;
+      if(o.paid){ byDay[o.date].k+=o.kitchenTotal; byDay[o.date].b+=o.barTotal; byDay[o.date].h+=oh; }
+      else byDay[o.date].pending+=o.total;
+    }
   });
-  const daysContainer = document.getElementById('waiterDaysList');
-  daysContainer.innerHTML = '';
-  const dates = Object.keys(byDay).sort().reverse();
-  if (dates.length === 0) daysContainer.innerHTML = '<p style="color:var(--muted);font-size:13px">Нет данных</p>';
-  dates.forEach(d => {
-    const div = document.createElement('div');
-    div.className = 'order-card';
-    div.innerHTML = `<b>${d}</b>: Кухня ${byDay[d].k} ₽ | Бар ${byDay[d].b} ₽ | <span style="color:var(--accent)">Итого ${byDay[d].k+byDay[d].b} ₽</span>`;
-    div.onclick = () => {
-      document.getElementById('waiterDate').value = d;
-      renderWaiterStats();
-    };
-    daysContainer.appendChild(div);
+  const daysEl=document.getElementById("waiterDaysList"); daysEl.innerHTML="";
+  const dates=Object.keys(byDay).sort().reverse();
+  if(dates.length===0) daysEl.innerHTML='<p style="color:var(--muted);font-size:13px">Нет данных</p>';
+  dates.forEach(d=>{
+    const x=byDay[d];
+    const div=document.createElement("div");
+    div.className="order-card";
+    div.innerHTML=`<b>${formatDateRu(d)}</b>: Выручка — Кухня ${x.k} ₽ | Бар ${x.b} ₽ | Кальяны ${x.h} ₽ | <span style="color:var(--green)">Итого ${x.k+x.b+x.h} ₽</span>${x.pending?` • <span style="color:var(--accent)">⏳ Ожидает ${x.pending} ₽</span>`:""}`;
+    div.onclick=()=>{ document.getElementById("waiterDate").value=d; renderWaiterStats(); };
+    daysEl.appendChild(div);
   });
 }
 
 // ================= МЕНЕДЖЕР =================
-function openManager() {
-  document.getElementById('managerDate').value = todayStr();
+function openManager(){
+  document.getElementById("managerDate").value=getBusinessDate();
   renderManager();
-  document.getElementById('managerModal').classList.add('open');
+  document.getElementById("managerModal").classList.add("open");
 }
+function renderManager(){
+  const date=document.getElementById("managerDate").value||getBusinessDate();
+  const list=orders.filter(o=>o.date===date);
+  let k=0,b=0,h=0,uk=0,ub=0,uh=0;
+  list.forEach(o=>{
+    if(o.deleted)return;
+    const oh=o.hookahTotal||0;
+    if(o.paid){ k+=o.kitchenTotal; b+=o.barTotal; h+=oh; }
+    else { uk+=o.kitchenTotal; ub+=o.barTotal; uh+=oh; }
+  });
+  document.getElementById("mgKitchen").textContent=k+" ₽";
+  document.getElementById("mgBar").textContent=b+" ₽";
+  document.getElementById("mgHookah").textContent=h+" ₽";
+  document.getElementById("mgTotal").textContent=(k+b+h)+" ₽";
+  document.getElementById("mgUnpaidKitchen").textContent=uk+" ₽";
+  document.getElementById("mgUnpaidBar").textContent=ub+" ₽";
+  document.getElementById("mgUnpaidHookah").textContent=uh+" ₽";
+  document.getElementById("mgUnpaidTotal").textContent=(uk+ub+uh)+" ₽";
 
-function renderManager() {
-  const date = document.getElementById('managerDate').value || todayStr();
-  const list = orders.filter(o => o.date === date);
-  let k = 0, b = 0;
-  list.forEach(o => { k += o.kitchenTotal; b += o.barTotal; });
-  document.getElementById('mgKitchen').textContent = k + ' ₽';
-  document.getElementById('mgBar').textContent = b + ' ₽';
-  document.getElementById('mgTotal').textContent = (k+b) + ' ₽';
-
-  const byW = document.getElementById('managerByWaiter');
-  byW.innerHTML = '';
-  waiters.forEach(w => {
-    const wOrders = list.filter(o => o.waiterId === w.id);
-    const wk = wOrders.reduce((s,o)=>s+o.kitchenTotal,0);
-    const wb = wOrders.reduce((s,o)=>s+o.barTotal,0);
-    const div = document.createElement('div');
-    div.className = 'order-card';
-    div.innerHTML = `<b>${w.name}</b>: Кухня ${wk} ₽ | Бар ${wb} ₽ | <span style="color:var(--accent)">Всего ${wk+wb} ₽</span> (заказов: ${wOrders.length})`;
+  const byW=document.getElementById("managerByWaiter"); byW.innerHTML="";
+  waiters.forEach(w=>{
+    const wo=list.filter(o=>o.waiterId===w.id);
+    if(wo.length===0)return;
+    const active=wo.filter(o=>!o.deleted);
+    const paidList=active.filter(o=>o.paid);
+    const unpaidList=active.filter(o=>!o.paid);
+    const wk=paidList.reduce((s,o)=>s+o.kitchenTotal,0);
+    const wb=paidList.reduce((s,o)=>s+o.barTotal,0);
+    const wh=paidList.reduce((s,o)=>s+(o.hookahTotal||0),0);
+    const unpaidSum=unpaidList.reduce((s,o)=>s+o.total,0);
+    const div=document.createElement("div");
+    div.className="order-card";
+    div.innerHTML=`<b>${w.name}</b>: Оплачено — К ${wk} ₽ | Б ${wb} ₽ | Кал ${wh} ₽ | <span style="color:var(--green)">Всего ${wk+wb+wh} ₽</span> (чек: ${paidList.length})${unpaidList.length?` • <span style="color:var(--accent)">⏳ Ожидает: ${unpaidSum} ₽ (${unpaidList.length})</span>`:""}${wo.length>active.length?` • удалено: ${wo.length-active.length}`:""}`;
     byW.appendChild(div);
   });
 
-  const all = document.getElementById('managerOrders');
-  all.innerHTML = list.length ? '' : '<p style="color:var(--muted);font-size:13px">Заказов нет</p>';
-  list.forEach(o => {
-    const div = document.createElement('div');
-    div.className = 'order-card';
-    div.innerHTML = `
-      <div class="meta">${o.timestamp} • <b>${o.waiterName}</b> • Итого: <b>${o.total} ₽</b> (К ${o.kitchenTotal} / Б ${o.barTotal})</div>
-      ${o.items.map(i => `• ${i.name} ×${i.qty} ${i.comment ? `<i style="color:var(--accent)">[${i.comment}]</i>` : ''}`).join('<br>')}
-    `;
-    all.appendChild(div);
+  const all=document.getElementById("managerOrders");
+  all.innerHTML=list.length?"":'<p style="color:var(--muted);font-size:13px">Заказов за эту смену нет</p>';
+  list.slice().reverse().forEach(o=>{
+    const d=document.createElement("div");
+    d.innerHTML=buildOrderCardHTML(o,true,true);
+    all.appendChild(d.firstElementChild);
   });
 
-  // Сводка по всем дням
-  const allDaysEl = document.getElementById('managerAllDays');
-  allDaysEl.innerHTML = '';
-  const byDay = {};
-  orders.forEach(o => {
-    if (!byDay[o.date]) byDay[o.date] = {k:0,b:0,count:0};
-    byDay[o.date].k += o.kitchenTotal;
-    byDay[o.date].b += o.barTotal;
-    byDay[o.date].count += 1;
+  const byDay={};
+  orders.forEach(o=>{
+    if(!byDay[o.date])byDay[o.date]={k:0,b:0,h:0,paidCount:0,pending:0,deleted:0};
+    if(o.deleted) byDay[o.date].deleted++;
+    else if(o.paid){
+      byDay[o.date].k+=o.kitchenTotal;
+      byDay[o.date].b+=o.barTotal;
+      byDay[o.date].h+=(o.hookahTotal||0);
+      byDay[o.date].paidCount++;
+    }
+    else byDay[o.date].pending+=o.total;
   });
-  const dates = Object.keys(byDay).sort().reverse();
-  if (dates.length === 0) allDaysEl.innerHTML = '<p style="color:var(--muted);font-size:13px">Нет данных</p>';
-  dates.forEach(d => {
-    const div = document.createElement('div');
-    div.className = 'order-card';
-    div.innerHTML = `<b>${d}</b>: Кухня ${byDay[d].k} ₽ | Бар ${byDay[d].b} ₽ | <span style="color:var(--accent)">Всего ${byDay[d].k+byDay[d].b} ₽</span> (заказов: ${byDay[d].count})`;
-    div.onclick = () => {
-      document.getElementById('managerDate').value = d;
-      renderManager();
-    };
+  const allDaysEl=document.getElementById("managerAllDays"); allDaysEl.innerHTML="";
+  const dates=Object.keys(byDay).sort().reverse();
+  if(dates.length===0) allDaysEl.innerHTML='<p style="color:var(--muted);font-size:13px">Нет данных</p>';
+  dates.forEach(d=>{
+    const x=byDay[d];
+    const div=document.createElement("div");
+    div.className="order-card";
+    div.innerHTML=`<b>${formatDateRu(d)}</b>: Выручка — Кухня ${x.k} ₽ | Бар ${x.b} ₽ | Кальяны ${x.h} ₽ | <span style="color:var(--green)">Всего ${x.k+x.b+x.h} ₽</span> (чеков: ${x.paidCount})${x.pending?` • <span style="color:var(--accent)">⏳ Ожидает: ${x.pending} ₽</span>`:""}${x.deleted?` • удалено: ${x.deleted}`:""}`;
+    div.onclick=()=>{ document.getElementById("managerDate").value=d; renderManager(); };
     allDaysEl.appendChild(div);
   });
 }
 
 // ================= РЕДАКТОР =================
-function openEditor() {
-  switchEditorTab('menu');
-  renderEditorMenu();
-  renderEditorWaiters();
-  updateShareLinkUI();
-  document.getElementById('editorModal').classList.add('open');
+function openEditor(){
+  switchEditorTab("menu");
+  renderEditorMenu(); renderEditorWaiters(); updateNewItemCatOptions(); updateShareLinkUI();
+  document.getElementById("editorModal").classList.add("open");
 }
-
-function switchEditorTab(tab) {
-  document.getElementById('editorMenuTab').style.display = tab === 'menu' ? 'block' : 'none';
-  document.getElementById('editorWaitersTab').style.display = tab === 'waiters' ? 'block' : 'none';
-  document.getElementById('editorDataTab').style.display = tab === 'data' ? 'block' : 'none';
-  document.getElementById('tabMenuBtn').classList.toggle('active', tab === 'menu');
-  document.getElementById('tabWaitersBtn').classList.toggle('active', tab === 'waiters');
-  document.getElementById('tabDataBtn').classList.toggle('active', tab === 'data');
-  if (tab === 'data') updateShareLinkUI();
+function switchEditorTab(tab){
+  document.getElementById("editorMenuTab").style.display=tab==="menu"?"block":"none";
+  document.getElementById("editorWaitersTab").style.display=tab==="waiters"?"block":"none";
+  document.getElementById("editorDataTab").style.display=tab==="data"?"block":"none";
+  document.getElementById("tabMenuBtn").classList.toggle("active",tab==="menu");
+  document.getElementById("tabWaitersBtn").classList.toggle("active",tab==="waiters");
+  document.getElementById("tabDataBtn").classList.toggle("active",tab==="data");
+  if(tab==="data") updateShareLinkUI();
 }
-
-function renderEditorMenu() {
-  const c = document.getElementById('editorMenuList');
-  c.innerHTML = '';
-  menu.forEach((item, idx) => {
-    const div = document.createElement('div');
-    div.className = 'editor-item';
-    div.innerHTML = `
-      <input value="${item.name.replace(/"/g,'&quot;')}" onchange="updateMenuItem(${idx}, 'name', this.value)">
-      <input type="number" value="${item.price}" onchange="updateMenuItem(${idx}, 'price', Number(this.value))">
-      <select onchange="updateMenuItem(${idx}, 'dept', this.value)">
-        <option value="kitchen" ${item.dept==='kitchen'?'selected':''}>Кухня</option>
-        <option value="bar" ${item.dept==='bar'?'selected':''}>Бар</option>
-      </select>
-      <button class="qty-btn" style="background:var(--red)" onclick="deleteMenuItem(${idx})">✕</button>
-    `;
+function updateNewItemCatOptions(){
+  const dept=document.getElementById("newItemDept").value;
+  const sel=document.getElementById("newItemCatSelect");
+  sel.innerHTML="";
+  getCategoriesForDept(dept).forEach(c=>{
+    const o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o);
+  });
+  const oNew=document.createElement("option"); oNew.value="__NEW__"; oNew.textContent="➕ Новая категория...";
+  sel.appendChild(oNew);
+  toggleNewCatInput();
+}
+function toggleNewCatInput(){
+  const sel=document.getElementById("newItemCatSelect");
+  document.getElementById("newCatCustomRow").style.display=sel.value==="__NEW__"?"flex":"none";
+}
+function renderEditorMenu(){
+  const c=document.getElementById("editorMenuList"); c.innerHTML="";
+  const all=getAllCategories();
+  const groups=[];
+  ["kitchen","bar","hookah"].forEach(dept=>{
+    all[dept].forEach(cat=>{
+      const items=menu.map((it,idx)=>({it,idx})).filter(x=>x.it.dept===dept&&x.it.cat===cat);
+      groups.push({dept,cat,items});
+    });
+  });
+  menu.forEach((it,idx)=>{
+    if(!groups.some(g=>g.dept===it.dept&&g.cat===it.cat)) groups.push({dept:it.dept,cat:it.cat,items:[{it,idx}]});
+  });
+  groups.forEach(g=>{
+    const h=document.createElement("div");
+    h.className="editor-cat-header";
+    h.innerHTML=`<span>${deptIcon(g.dept)} ${deptLabel(g.dept)} • ${g.cat} (${g.items.length})</span>`;
+    c.appendChild(h);
+    if(g.items.length===0){
+      const p=document.createElement("div");
+      p.style.cssText="font-size:11px;color:var(--muted);margin-bottom:8px;";
+      p.textContent="Категория пустая — добавьте позицию формой выше.";
+      c.appendChild(p);
+    }
+    g.items.forEach(({it,idx})=>{
+      const div=document.createElement("div");
+      div.className="editor-item";
+      const cats=getCategoriesForDept(it.dept);
+      const opts=cats.map(cat=>`<option value="${cat}" ${it.cat===cat?"selected":""}>${cat}</option>`).join("");
+      const deptOpts=["kitchen","bar","hookah"].map(d=>`<option value="${d}" ${it.dept===d?"selected":""}>${deptLabel(d)}</option>`).join("");
+      div.innerHTML=`
+        <div class="editor-row1">
+          <input value="${(it.name||"").replace(/"/g,"&quot;")}" onchange="updateMenuItem(${idx},'name',this.value)">
+          <input type="number" value="${it.price}" onchange="updateMenuItem(${idx},'price',Number(this.value))">
+          <button class="qty-btn" style="background:var(--red)" onclick="deleteMenuItem(${idx})">✕</button>
+        </div>
+        <div class="editor-row2">
+          <select onchange="changeItemDept(${idx},this.value)">${deptOpts}</select>
+          <select onchange="updateMenuItem(${idx},'cat',this.value)">${opts}</select>
+          <input value="${(it.desc||"").replace(/"/g,"&quot;")}" placeholder="Описание" onchange="updateMenuItem(${idx},'desc',this.value)">
+        </div>`;
+      c.appendChild(div);
+    });
+  });
+}
+async function changeItemDept(idx,newDept){
+  menu[idx].dept=newDept;
+  const cats=getCategoriesForDept(newDept);
+  if(!cats.includes(menu[idx].cat)) menu[idx].cat=cats[0]||"Кальяны";
+  saveStorage(); renderEditorMenu(); renderCatTabs(); renderMenu();
+  if(syncUrl) await pushCloud();
+}
+async function updateMenuItem(idx,field,val){
+  menu[idx][field]=val;
+  saveStorage(); renderCatTabs(); renderMenu();
+  if(syncUrl) await pushCloud();
+}
+async function deleteMenuItem(idx){
+  if(!confirm("Удалить позицию: "+menu[idx].name+"?"))return;
+  menu.splice(idx,1);
+  saveStorage(); renderEditorMenu(); renderCatTabs(); renderMenu();
+  if(syncUrl) await pushCloud();
+}
+async function addNewMenuItem(){
+  const name=document.getElementById("newItemName").value.trim();
+  const price=Number(document.getElementById("newItemPrice").value);
+  const desc=document.getElementById("newItemDesc").value.trim();
+  const dept=document.getElementById("newItemDept").value;
+  let cat=document.getElementById("newItemCatSelect").value;
+  if(cat==="__NEW__"){
+    cat=document.getElementById("newItemCatCustom").value.trim();
+    if(!cat){ alert("Введите название новой категории"); return; }
+    if(!DEFAULT_CATS[dept].includes(cat)&&!customCategories[dept].includes(cat)) customCategories[dept].push(cat);
+  }
+  if(!name||isNaN(price)){ alert("Введите название и цену"); return; }
+  menu.unshift({id:Date.now(),name,desc,price,cat,dept});
+  saveStorage();
+  document.getElementById("newItemName").value="";
+  document.getElementById("newItemPrice").value="";
+  document.getElementById("newItemDesc").value="";
+  updateNewItemCatOptions();
+  renderEditorMenu(); renderCatTabs(); renderMenu();
+  if(syncUrl) await pushCloud();
+}
+async function createEmptyCategory(){
+  const dept=document.getElementById("newCatDept").value;
+  const name=document.getElementById("newCategoryName").value.trim();
+  if(!name){ alert("Введите название категории"); return; }
+  if(!DEFAULT_CATS[dept].includes(name)&&!customCategories[dept].includes(name)) customCategories[dept].push(name);
+  saveStorage();
+  document.getElementById("newCategoryName").value="";
+  updateNewItemCatOptions();
+  renderEditorMenu(); renderCatTabs();
+  if(syncUrl) await pushCloud();
+  alert("Категория «"+name+"» создана в отделе "+deptLabel(dept)+"!");
+}
+function renderEditorWaiters(){
+  const c=document.getElementById("editorWaitersList"); c.innerHTML="";
+  waiters.forEach((w,idx)=>{
+    const div=document.createElement("div");
+    div.className="editor-item";
+    div.style.gridTemplateColumns="1fr 32px";
+    div.innerHTML=`
+      <input value="${(w.name||"").replace(/"/g,"&quot;")}" onchange="updateWaiterName(${idx},this.value)">
+      <button class="qty-btn" style="background:var(--red)" onclick="deleteWaiter(${idx})">✕</button>`;
     c.appendChild(div);
   });
 }
-
-async function updateMenuItem(idx, field, val) {
-  menu[idx][field] = val;
-  saveStorage();
-  renderMenu();
-  if (syncUrl) await pushCloud();
+async function updateWaiterName(idx,val){
+  waiters[idx].name=val; saveStorage(); renderWaiters(); updateMiniTotals();
+  if(syncUrl) await pushCloud();
 }
-async function deleteMenuItem(idx) {
-  if (!confirm('Удалить позицию: ' + menu[idx].name + '?')) return;
-  menu.splice(idx, 1);
-  saveStorage();
-  renderEditorMenu();
-  renderMenu();
-  if (syncUrl) await pushCloud();
+async function deleteWaiter(idx){
+  if(!confirm("Удалить официанта "+waiters[idx].name+"?"))return;
+  const id=waiters[idx].id;
+  waiters.splice(idx,1);
+  if(activeWaiterId===id) activeWaiterId=waiters[0]?waiters[0].id:null;
+  saveStorage(); renderEditorWaiters(); renderWaiters(); updateMiniTotals();
+  if(syncUrl) await pushCloud();
 }
-async function addNewMenuItem() {
-  const name = document.getElementById('newItemName').value.trim();
-  const price = Number(document.getElementById('newItemPrice').value);
-  const dept = document.getElementById('newItemDept').value;
-  if (!name || isNaN(price)) { alert('Введите название и цену'); return; }
-  menu.unshift({id: Date.now(), name, desc: '', price, cat: 'Другое', dept});
+async function addWaiter(){
+  const name=document.getElementById("newWaiterName").value.trim(); if(!name)return;
+  waiters.push({id:"w_"+Date.now(),name});
   saveStorage();
-  document.getElementById('newItemName').value = '';
-  document.getElementById('newItemPrice').value = '';
-  renderEditorMenu();
-  renderMenu();
-  if (syncUrl) await pushCloud();
-}
-
-function renderEditorWaiters() {
-  const c = document.getElementById('editorWaitersList');
-  c.innerHTML = '';
-  waiters.forEach((w, idx) => {
-    const div = document.createElement('div');
-    div.className = 'editor-item';
-    div.style.gridTemplateColumns = '1fr 34px';
-    div.innerHTML = `
-      <input value="${w.name.replace(/"/g,'&quot;')}" onchange="updateWaiterName(${idx}, this.value)">
-      <button class="qty-btn" style="background:var(--red)" onclick="deleteWaiter(${idx})">✕</button>
-    `;
-    c.appendChild(div);
-  });
-}
-async function updateWaiterName(idx, val) {
-  waiters[idx].name = val;
-  saveStorage();
-  renderWaiters();
-  updateMiniTotals();
-  if (syncUrl) await pushCloud();
-}
-async function deleteWaiter(idx) {
-  if (!confirm('Удалить официанта ' + waiters[idx].name + '?')) return;
-  const id = waiters[idx].id;
-  waiters.splice(idx, 1);
-  if (activeWaiterId === id) activeWaiterId = waiters[0] ? waiters[0].id : null;
-  saveStorage();
-  renderEditorWaiters();
-  renderWaiters();
-  updateMiniTotals();
-  if (syncUrl) await pushCloud();
-}
-async function addWaiter() {
-  const name = document.getElementById('newWaiterName').value.trim();
-  if (!name) return;
-  waiters.push({id: 'w_' + Date.now(), name});
-  saveStorage();
-  document.getElementById('newWaiterName').value = '';
-  renderEditorWaiters();
-  renderWaiters();
-  if (syncUrl) await pushCloud();
+  document.getElementById("newWaiterName").value="";
+  renderEditorWaiters(); renderWaiters();
+  if(syncUrl) await pushCloud();
 }
 
 // ================= ЭКСПОРТ / ИМПОРТ =================
-function exportData() {
-  const data = {menu, waiters, orders};
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'krisha_backup_' + todayStr() + '.json';
-  a.click();
+function exportData(){
+  const data={menu,waiters,orders,customCategories};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="krisha_backup_"+getBusinessDate()+".json"; a.click();
 }
-function importData(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async ev => {
-    try {
-      const data = JSON.parse(ev.target.result);
-      if (data.menu) menu = data.menu;
-      if (data.waiters) waiters = data.waiters;
-      if (data.orders) orders = data.orders;
-      activeWaiterId = waiters[0] ? waiters[0].id : null;
-      saveStorage();
-      refreshAllUI();
-      if (syncUrl) await pushCloud();
-      alert('Данные успешно загружены!');
-    } catch(err) { alert('Ошибка файла'); }
+function importData(e){
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.menu) menu=data.menu;
+      if(data.waiters) waiters=data.waiters;
+      if(data.orders) orders=data.orders;
+      if(data.customCategories) customCategories=data.customCategories;
+      if(!customCategories.hookah) customCategories.hookah=[];
+      activeWaiterId=waiters[0]?waiters[0].id:null;
+      migrateData(); saveStorage(); refreshAllUI();
+      if(syncUrl) await pushCloud();
+      alert("Данные загружены!");
+    }catch(err){ alert("Ошибка файла"); }
   };
   reader.readAsText(file);
 }
-async function resetAllData() {
-  if (!confirm('Сбросить меню к стандартному и удалить все заказы на всех телефонах?')) return;
-  menu = JSON.parse(JSON.stringify(DEFAULT_MENU));
-  waiters = [{id:'w1',name:'Официант 1'},{id:'w2',name:'Официант 2'},{id:'w3',name:'Официант 3'}];
-  orders = [];
-  activeWaiterId = 'w1';
-  saveStorage();
-  refreshAllUI();
-  if (syncUrl) await pushCloud();
+async function resetAllData(){
+  if(!confirm("Сбросить меню к стандартному и удалить все заказы на всех телефонах?"))return;
+  menu=JSON.parse(JSON.stringify(DEFAULT_MENU));
+  waiters=JSON.parse(JSON.stringify(DEFAULT_WAITERS));
+  orders=[];
+  customCategories={kitchen:[],bar:[],hookah:[]};
+  activeWaiterId=waiters[0].id;
+  migrateData(); saveStorage(); refreshAllUI();
+  if(syncUrl) await pushCloud();
 }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
-
-// ================= СТАРТ И СИНХРОНИЗАЦИЯ =================
-(async function initApp() {
-  // Проверяем ?sync= в ссылке
-  const params = new URLSearchParams(location.search);
-  const syncParam = params.get('sync');
-  if (syncParam) {
-    syncUrl = normalizeSyncUrl(decodeURIComponent(syncParam));
-    localStorage.setItem('krisha_sync_url', syncUrl);
+// ================= СТАРТ =================
+(async function initApp(){
+  const params=new URLSearchParams(location.search);
+  const syncParam=params.get("sync");
+  if(syncParam){
+    syncUrl=normalizeSyncUrl(decodeURIComponent(syncParam));
+    localStorage.setItem("krisha_sync_url",syncUrl);
   }
-  renderWaiters();
-  renderMenu();
-  updateMiniTotals();
-  updateShareLinkUI();
-
-  if (syncUrl) {
-    setSyncStatus('⏳ Подключение к общей базе...', '#f59e0b');
+  renderWaiters(); renderCatTabs(); renderMenu(); updateMiniTotals(); updateShareLinkUI();
+  if(syncUrl){
+    setSyncStatus("⏳ Подключение к общей базе...","#f59e0b");
     await pullCloud(false);
-    syncTimer = setInterval(() => {
-      if (document.visibilityState === 'visible') pullCloud(false);
-    }, 4000);
-  } else {
-    setSyncStatus('🟡 Локально (нажмите для синхронизации)', '#f59e0b');
+    syncTimer=setInterval(()=>{ if(document.visibilityState==="visible") pullCloud(false); },4000);
+  }else{
+    setSyncStatus("🟡 Локально (нажмите для синхронизации)","#f59e0b");
   }
 })();
-
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && syncUrl) pullCloud(false);
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"&&syncUrl) pullCloud(false);
 });
 </script>
 </body>
