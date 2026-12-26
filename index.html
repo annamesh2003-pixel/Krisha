@@ -110,8 +110,8 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
   <div class="top-row">
     <div class="logo">КРЫША <small>ресторан • официант</small></div>
     <div class="top-btns">
-      <button class="btn" onclick="openManager()">📊 Менеджер</button>
-      <button class="btn" onclick="openEditor()">⚙️ Меню</button>
+      <button type="button" class="btn" onclick="openManager()">📊 Менеджер</button>
+      <button type="button" class="btn" onclick="openEditor()">⚙️ Меню</button>
     </div>
   </div>
   <div id="syncStatus" class="sync-badge" onclick="openEditor();switchEditorTab('data')">🟡 Локально (нажмите для синхронизации)</div>
@@ -123,10 +123,10 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
   <input class="search" id="searchInput" placeholder="Поиск по любому слову..." oninput="renderMenu()">
 </div>
 <div class="dept-tabs" id="deptTabs">
-  <button class="dept-tab active" onclick="setDept('all',this)">Всё</button>
-  <button class="dept-tab" onclick="setDept('kitchen',this)">Кухня</button>
-  <button class="dept-tab" onclick="setDept('bar',this)">Бар</button>
-  <button class="dept-tab" onclick="setDept('hookah',this)">💨 Кальяны</button>
+  <button type="button" class="dept-tab active" onclick="setDept('all',this)">Всё</button>
+  <button type="button" class="dept-tab" onclick="setDept('kitchen',this)">Кухня</button>
+  <button type="button" class="dept-tab" onclick="setDept('bar',this)">Бар</button>
+  <button type="button" class="dept-tab" onclick="setDept('hookah',this)">💨 Кальяны</button>
 </div>
 <div class="cat-tabs" id="catTabs"></div>
 
@@ -137,7 +137,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
     <span>К: <b id="miniKitchen">0</b> ₽ | Б: <b id="miniBar">0</b> ₽ | Кал: <b id="miniHookah">0</b> ₽</span>
     <strong>Итого: <span id="miniTotal">0</span> ₽</strong>
   </div>
-  <button class="cart-btn" onclick="openCart()">🧾 Заказ (<span id="cartCount">0</span>)</button>
+  <button type="button" class="cart-btn" onclick="openCart()">🧾 Заказ (<span id="cartCount">0</span>)</button>
 </div>
 
 <!-- CART -->
@@ -145,7 +145,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
   <div class="modal">
     <div class="modal-header">
       <span>🧾 Текущий заказ <small id="cartWaiterLabel" style="color:var(--accent)"></small></span>
-      <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      <button type="button" class="close-btn" onclick="closeModal('cartModal')">✕</button>
     </div>
     <div class="modal-body" id="cartBody"></div>
     <div class="modal-footer">
@@ -156,7 +156,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
         <span>Итого: <b id="cartTotal" style="color:var(--accent)">0</b> ₽</span>
       </div>
       <div class="shift-note" id="cartShiftNote"></div>
-      <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:5px;padding:13px" onclick="saveOrder()">💾 Сохранить заказ (менеджеру)</button>
+      <button type="button" class="btn btn-green" style="width:100%;justify-content:center;margin-top:5px;padding:13px" onclick="saveOrder()">💾 Сохранить заказ (менеджеру)</button>
     </div>
   </div>
 </div>
@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
   <div class="modal">
     <div class="modal-header">
       <span id="waiterModalTitle">Официант</span>
-      <button class="close-btn" onclick="closeModal('waiterModal')">✕</button>
+      <button type="button" class="close-btn" onclick="closeModal('waiterModal')">✕</button>
     </div>
     <div class="modal-body">
       <label style="font-size:12px;color:var(--muted)">Дата смены (10:00–02:00):</label>
@@ -199,7 +199,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
   <div class="modal">
     <div class="modal-header">
       <span>📊 Менеджер — Оплата и выручка</span>
-      <button class="close-btn" onclick="closeModal('managerModal')">✕</button>
+      <button type="button" class="close-btn" onclick="closeModal('managerModal')">✕</button>
     </div>
     <div class="modal-body">
       <label style="font-size:12px;color:var(--muted)">Дата смены (10:00–02:00):</label>
@@ -234,13 +234,13 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
   <div class="modal">
     <div class="modal-header">
       <span>⚙️ Настройки и меню</span>
-      <button class="close-btn" onclick="closeModal('editorModal')">✕</button>
+      <button type="button" class="close-btn" onclick="closeModal('editorModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="tab-row">
-        <button class="tab-btn active" id="tabMenuBtn" onclick="switchEditorTab('menu')">Меню</button>
-        <button class="tab-btn" id="tabWaitersBtn" onclick="switchEditorTab('waiters')">Официанты</button>
-        <button class="tab-btn" id="tabDataBtn" onclick="switchEditorTab('data')">Облако</button>
+        <button type="button" class="tab-btn active" id="tabMenuBtn" onclick="switchEditorTab('menu')">Меню</button>
+        <button type="button" class="tab-btn" id="tabWaitersBtn" onclick="switchEditorTab('waiters')">Официанты</button>
+        <button type="button" class="tab-btn" id="tabDataBtn" onclick="switchEditorTab('data')">Облако</button>
       </div>
 
       <div id="editorMenuTab">
@@ -264,7 +264,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
           <div class="add-form-row" id="newCatCustomRow" style="display:none">
             <input id="newItemCatCustom" placeholder="Название новой категории">
           </div>
-          <button class="btn btn-accent" style="justify-content:center" onclick="addNewMenuItem()">Добавить позицию</button>
+          <button type="button" class="btn btn-accent" style="justify-content:center" onclick="addNewMenuItem()">Добавить позицию</button>
         </div>
 
         <div class="add-form" style="background:#202020">
@@ -276,7 +276,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
               <option value="hookah">Кальяны</option>
             </select>
             <input id="newCategoryName" placeholder="Название категории">
-            <button class="btn" onclick="createEmptyCategory()">+</button>
+            <button type="button" class="btn" onclick="createEmptyCategory()">+</button>
           </div>
         </div>
 
@@ -286,7 +286,7 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
       <div id="editorWaitersTab" style="display:none">
         <div class="add-form-row" style="margin-bottom:9px">
           <input id="newWaiterName" placeholder="Имя официанта" style="background:#151515;border:1px solid #444;color:#fff;padding:8px;border-radius:8px">
-          <button class="btn btn-accent" onclick="addWaiter()">Добавить</button>
+          <button type="button" class="btn btn-accent" onclick="addWaiter()">Добавить</button>
         </div>
         <div id="editorWaitersList"></div>
       </div>
@@ -297,19 +297,19 @@ header{position:sticky;top:0;z-index:50;background:#181818;padding:8px 10px;bord
           <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Ссылка Firebase Realtime Database:</div>
           <input id="syncUrlInput" placeholder="https://...firebasedatabase.app/">
           <div style="display:flex;gap:5px">
-            <button class="btn btn-green" style="flex:1;justify-content:center" onclick="connectCloudManual()">Подключить</button>
-            <button class="btn" style="flex:1;justify-content:center" onclick="pullCloud(true)">🔄 Обновить</button>
+            <button type="button" class="btn btn-green" style="flex:1;justify-content:center" onclick="connectCloudManual()">Подключить</button>
+            <button type="button" class="btn" style="flex:1;justify-content:center" onclick="pullCloud(true)">🔄 Обновить</button>
           </div>
           <div style="font-size:11px;color:var(--muted);margin-top:7px">Ссылка для официантов:</div>
           <input id="shareLinkInput" readonly placeholder="Появится после подключения" onclick="this.select()">
-          <button class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="copyShareLink()">📋 Скопировать ссылку</button>
+          <button type="button" class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="copyShareLink()">📋 Скопировать ссылку</button>
         </div>
-        <button class="btn" style="width:100%;justify-content:center;margin-bottom:7px" onclick="exportData()">📤 Экспорт JSON</button>
+        <button type="button" class="btn" style="width:100%;justify-content:center;margin-bottom:7px" onclick="exportData()">📤 Экспорт JSON</button>
         <label class="btn" style="width:100%;justify-content:center;margin-bottom:7px;display:flex">
           📥 Импорт JSON
           <input type="file" accept=".json" style="display:none" onchange="importData(event)">
         </label>
-        <button class="btn btn-danger" style="width:100%;justify-content:center" onclick="resetAllData()">🗑 Сбросить меню и заказы</button>
+        <button type="button" class="btn btn-danger" style="width:100%;justify-content:center" onclick="resetAllData()">🗑 Сбросить меню и заказы</button>
       </div>
     </div>
   </div>
@@ -323,7 +323,6 @@ const DEFAULT_CATS = {
   hookah: ["Кальяны"]
 };
 
-// ================= МЕНЮ =================
 const RAW_MENU = [
 [1,"kitchen","Закуски","Мясо-сырное плато (280г)",780,"пармезан, дорблю, сыр с пажитником, ростбиф, сыровяленая пепперони, хлеб тартин, маслины и оливки"],
 [2,"kitchen","Закуски","Жареные креветки с хлебом тартин (190г)",560,"со сливочным маслом и розмарином / в соусе том ям"],
@@ -550,9 +549,12 @@ let customCategories = JSON.parse(localStorage.getItem("krisha_custom_cats_v3"))
 if(!customCategories.kitchen) customCategories.kitchen=[];
 if(!customCategories.bar) customCategories.bar=[];
 if(!customCategories.hookah) customCategories.hookah=[];
-let menu = JSON.parse(localStorage.getItem("krisha_menu")) || JSON.parse(JSON.stringify(DEFAULT_MENU));
-let waiters = JSON.parse(localStorage.getItem("krisha_waiters")) || JSON.parse(JSON.stringify(DEFAULT_WAITERS));
-let orders = JSON.parse(localStorage.getItem("krisha_orders")) || [];
+let menu = [];
+let waiters = [];
+let orders = [];
+try{ menu = JSON.parse(localStorage.getItem("krisha_menu")) || JSON.parse(JSON.stringify(DEFAULT_MENU)); }catch(e){ menu = JSON.parse(JSON.stringify(DEFAULT_MENU)); }
+try{ waiters = JSON.parse(localStorage.getItem("krisha_waiters")) || JSON.parse(JSON.stringify(DEFAULT_WAITERS)); }catch(e){ waiters = JSON.parse(JSON.stringify(DEFAULT_WAITERS)); }
+try{ orders = JSON.parse(localStorage.getItem("krisha_orders")) || []; }catch(e){ orders = []; }
 let activeWaiterId = localStorage.getItem("krisha_active_waiter") || (waiters[0] ? waiters[0].id : null);
 let cart = [];
 let currentDeptFilter = "all";
@@ -561,6 +563,7 @@ let currentStatsWaiterId = null;
 let syncUrl = localStorage.getItem("krisha_sync_url") || "";
 let localUpdatedAt = Number(localStorage.getItem("krisha_updatedAt") || 0);
 let syncTimer = null;
+let isPulling = false;
 
 function saveStorage(){
   localStorage.setItem("krisha_menu",JSON.stringify(menu));
@@ -597,11 +600,11 @@ function deptIcon(dept){
   return "🍹";
 }
 
-// ================= РАСЧЁТЫ =================
 function calcItems(items){
   let k=0,b=0,h=0;
-  (items||[]).forEach(it=>{
-    const sum = (it.price||0) * (it.qty||0);
+  (Array.isArray(items)?items:[]).forEach(it=>{
+    if(!it)return;
+    const sum=(Number(it.price)||0)*(Number(it.qty)||0);
     if(it.dept==="hookah") h+=sum;
     else if(it.dept==="bar") b+=sum;
     else k+=sum;
@@ -609,7 +612,7 @@ function calcItems(items){
   return {k,b,h,total:k+b+h};
 }
 
-// ================= МИГРАЦИЯ =================
+// ================= МИГРАЦИЯ / ПОЧИНКА =================
 function guessCatByName(name){
   const n=(name||"").toLowerCase();
   if(n.includes("кальян")) return {cat:"Кальяны",dept:"hookah"};
@@ -647,10 +650,44 @@ function guessCatByName(name){
 function migrateData(){
   let changed=false;
   if(!Array.isArray(waiters)||waiters.length===0){ waiters=JSON.parse(JSON.stringify(DEFAULT_WAITERS)); changed=true; }
+  if(!Array.isArray(menu)){ menu=JSON.parse(JSON.stringify(DEFAULT_MENU)); changed=true; }
+  if(!Array.isArray(orders)){ orders=[]; changed=true; }
 
-  // Меню: кальяны в отдельный dept
+  orders = orders.filter(o=>{ if(!o || typeof o!=="object"){ changed=true; return false; } return true; });
+  orders.forEach(o=>{
+    if(typeof o.deleted!=="boolean"){ o.deleted=false; changed=true; }
+    if(typeof o.paid!=="boolean"){ o.paid=true; o.paidAt=o.paidAt||""; changed=true; }
+    if(!o.updatedAt){ o.updatedAt=o.createdAt||Date.now(); changed=true; }
+    if(!o.waiterName) o.waiterName="Неизвестно";
+    if(!o.timestamp) o.timestamp="00:00";
+    if(!Array.isArray(o.items)){ o.items=[]; changed=true; }
+    o.items = o.items.filter(i=>i && typeof i==="object").map(i=>{
+      if(typeof i.qty!=="number" || i.qty<=0){ i.qty=1; changed=true; }
+      if(typeof i.price!=="number" || isNaN(i.price)){ i.price=Number(i.price)||0; changed=true; }
+      if(!i.dept) i.dept="kitchen";
+      if(!i.name) i.name="Позиция";
+      if(typeof i.comment!=="string") i.comment=i.comment?String(i.comment):"";
+      return i;
+    });
+    if(o.date && /^\d{4}-\d{2}-\d{2}$/.test(o.date)){
+      const h=parseInt(String(o.timestamp).split(":")[0],10);
+      if(!isNaN(h) && h>=0 && h<2){
+        const p=o.date.split("-").map(Number);
+        const d=new Date(p[0],p[1]-1,p[2]); d.setDate(d.getDate()-1);
+        const nd=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+        if(nd!==o.date){ o.date=nd; changed=true; }
+      }
+    } else { o.date=getBusinessDate(new Date(o.createdAt||Date.now())); changed=true; }
+    const calc=calcItems(o.items);
+    o.kitchenTotal=calc.k; o.barTotal=calc.b; o.hookahTotal=calc.h; o.total=calc.total;
+  });
+
+  menu = menu.filter(it=>it && typeof it==="object");
   menu.forEach(it=>{
     if(!it.dept) it.dept="kitchen";
+    if(typeof it.price!=="number" || isNaN(it.price)) it.price=Number(it.price)||0;
+    if(!it.name) it.name="Позиция";
+    if(typeof it.desc!=="string") it.desc=it.desc?String(it.desc):"";
     if(it.cat==="Кальяны" || /кальян/i.test(it.name||"")){ it.dept="hookah"; it.cat="Кальяны"; changed=true; }
     if(it.dept==="hookah" && it.cat!=="Кальяны"){ it.cat="Кальяны"; changed=true; }
     const c=(it.cat||"").trim();
@@ -662,7 +699,7 @@ function migrateData(){
         else it.cat="Лимонады и авторские";
       } else {
         const g=guessCatByName(it.name);
-        it.cat=g?g.cat:(it.dept==="bar"?"Напитки":"Закуски");
+        it.cat=g?g.cat:(it.dept==="bar"?"Напитки":it.dept==="hookah"?"Кальяны":"Закуски");
         if(g&&g.dept) it.dept=g.dept;
       }
       changed=true;
@@ -680,40 +717,6 @@ function migrateData(){
     changed=true;
   }
 
-  // Заказы: поля paid, deleted, hookahTotal, updatedAt, дата смены
-  orders.forEach(o=>{
-    if(typeof o.deleted!=="boolean"){ o.deleted=false; changed=true; }
-    if(typeof o.paid!=="boolean"){ o.paid=true; o.paidAt=o.paidAt||""; changed=true; }
-    if(!o.updatedAt){ o.updatedAt=o.createdAt||0; changed=true; }
-
-    const calc=calcItems(o.items);
-    if(typeof o.hookahTotal!=="number"){
-      o.hookahTotal=calc.h;
-      changed=true;
-    }
-    if(typeof o.kitchenTotal!=="number" || typeof o.barTotal!=="number" || typeof o.total!=="number"){
-      o.kitchenTotal=calc.k; o.barTotal=calc.b; o.total=calc.total;
-      changed=true;
-    } else if(calc.h>0 && (o.hookahTotal||0)===0){
-      o.hookahTotal=calc.h;
-      o.total=o.kitchenTotal+o.barTotal+o.hookahTotal;
-      changed=true;
-    } else {
-      o.total=(o.kitchenTotal||0)+(o.barTotal||0)+(o.hookahTotal||0);
-    }
-
-    if(o.date && /^\d{4}-\d{2}-\d{2}$/.test(o.date)){
-      const h=parseInt((o.timestamp||"12:00").split(":")[0],10);
-      if(h>=0 && h<2){
-        const p=o.date.split("-").map(Number);
-        const d=new Date(p[0],p[1]-1,p[2]); d.setDate(d.getDate()-1);
-        const nd=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-        if(nd!==o.date){ o.date=nd; changed=true; }
-      }
-    }
-  });
-
-  // Категории
   menu.forEach(it=>{
     const d = (it.dept==="bar"||it.dept==="hookah") ? it.dept : "kitchen";
     if(it.cat && !DEFAULT_CATS[d].includes(it.cat) && !customCategories[d].includes(it.cat)){
@@ -732,7 +735,6 @@ function migrateData(){
   if(changed) saveStorage();
   return changed;
 }
-migrateData();
 
 function getCategoriesForDept(dept){
   const d = (dept==="bar"||dept==="hookah") ? dept : "kitchen";
@@ -742,14 +744,16 @@ function getCategoriesForDept(dept){
   return Array.from(new Set([...base,...extra,...fromMenu]));
 }
 function getAllCategories(){
-  return {
-    kitchen:getCategoriesForDept("kitchen"),
-    bar:getCategoriesForDept("bar"),
-    hookah:getCategoriesForDept("hookah")
-  };
+  return { kitchen:getCategoriesForDept("kitchen"), bar:getCategoriesForDept("bar"), hookah:getCategoriesForDept("hookah") };
 }
 
 // ================= ОБЛАКО =================
+async function fetchWithTimeout(url, options={}, ms=6000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(), ms);
+  try{ return await fetch(url, {...options, signal:controller.signal}); }
+  finally{ clearTimeout(timer); }
+}
 function normalizeSyncUrl(raw){
   let u=(raw||"").trim(); if(!u)return "";
   u=u.replace(/\/+$/,"");
@@ -758,10 +762,7 @@ function normalizeSyncUrl(raw){
   }
   return u;
 }
-function getShareLink(){
-  if(!syncUrl)return "";
-  return location.origin+location.pathname+"?sync="+encodeURIComponent(syncUrl);
-}
+function getShareLink(){ return syncUrl ? location.origin+location.pathname+"?sync="+encodeURIComponent(syncUrl) : ""; }
 function updateShareLinkUI(){
   const urlInput=document.getElementById("syncUrlInput");
   const shareInput=document.getElementById("shareLinkInput");
@@ -794,19 +795,20 @@ async function pushCloud(){
   localUpdatedAt=payload.updatedAt;
   localStorage.setItem("krisha_updatedAt",String(localUpdatedAt));
   try{
-    const res=await fetch(syncUrl,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const res=await fetchWithTimeout(syncUrl,{ method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) }, 6000);
     if(!res.ok) throw new Error("HTTP "+res.status);
     setSyncStatus("🟢 Сохранено в облако","#22c55e");
     return true;
   }catch(e){
-    setSyncStatus("🔴 Ошибка сети (локально)","#ef4444");
+    setSyncStatus("🟡 Облако не отвечает (сохранено локально)","#f59e0b");
     return false;
   }
 }
 function mergeOrdersByID(localArr, cloudArr){
   const map=new Map();
-  (localArr||[]).forEach(o=>map.set(o.id,o));
-  (cloudArr||[]).forEach(o=>{
+  (Array.isArray(localArr)?localArr:[]).forEach(o=>{ if(o&&o.id) map.set(o.id,o); });
+  (Array.isArray(cloudArr)?cloudArr:[]).forEach(o=>{
+    if(!o||!o.id)return;
     const ex=map.get(o.id);
     if(!ex) map.set(o.id,o);
     else map.set(o.id, (o.updatedAt||0)>=(ex.updatedAt||0)?o:ex);
@@ -815,48 +817,63 @@ function mergeOrdersByID(localArr, cloudArr){
 }
 async function pullCloud(showMsg){
   if(!syncUrl){ if(showMsg) alert("Общая база ещё не подключена."); return; }
+  if(isPulling){ if(showMsg) alert("Идёт обновление, подождите..."); return; }
+  isPulling=true;
   try{
-    const res=await fetch(syncUrl+(syncUrl.includes("?")?"&":"?")+"_t="+Date.now(),{cache:"no-store"});
+    const url=syncUrl+(syncUrl.includes("?")?"&":"?")+"_t="+Date.now();
+    const res=await fetchWithTimeout(url,{cache:"no-store"}, 6000);
     if(!res.ok) throw new Error("HTTP "+res.status);
     const data=await res.json();
-    if(data&&data.updatedAt){
-      if(data.updatedAt>localUpdatedAt||showMsg){
-        if(data.menu) menu=data.menu;
-        if(data.waiters) waiters=data.waiters;
-        if(data.customCategories) customCategories=data.customCategories;
-        if(!customCategories.hookah) customCategories.hookah=[];
-        if(data.orders) orders=mergeOrdersByID(orders,data.orders);
+    if(data && data.error){
+      setSyncStatus("🟡 Облако: доступ закрыт (локальный режим)","#f59e0b");
+      if(showMsg) alert("Firebase вернул ошибку: "+(data.error||"permission denied"));
+      return;
+    }
+    if(data && data.updatedAt){
+      if(data.updatedAt>localUpdatedAt || showMsg){
+        if(Array.isArray(data.menu)) menu=data.menu;
+        if(Array.isArray(data.waiters)) waiters=data.waiters;
+        if(data.customCategories){
+          customCategories=data.customCategories;
+          if(!customCategories.kitchen) customCategories.kitchen=[];
+          if(!customCategories.bar) customCategories.bar=[];
+          if(!customCategories.hookah) customCategories.hookah=[];
+        }
+        if(Array.isArray(data.orders)) orders=mergeOrdersByID(orders,data.orders);
         localUpdatedAt=data.updatedAt;
-        migrateData();
         localStorage.setItem("krisha_updatedAt",String(localUpdatedAt));
+        migrateData();
         if(!waiters.find(w=>w.id===activeWaiterId)) activeWaiterId=waiters[0]?waiters[0].id:null;
         refreshAllUI();
         setSyncStatus("🟢 Синхронизировано","#22c55e");
         if(showMsg) alert("Данные обновлены из облака!");
       }
-    }else await pushCloud();
+    } else { await pushCloud(); }
   }catch(e){
-    setSyncStatus("🔴 Нет связи с облаком","#ef4444");
-    if(showMsg) alert("Не удалось получить данные из облака.");
-  }
+    const isAbort = e && e.name==="AbortError";
+    setSyncStatus(isAbort?"🟡 Облако не отвечает (локальный режим)":"🟡 Нет связи с облаком (локально)","#f59e0b");
+    if(showMsg) alert("Не удалось связаться с облаком за 6 сек. Приложение работает локально.");
+  }finally{ isPulling=false; }
 }
 function refreshAllUI(){
-  renderWaiters(); renderCatTabs(); renderMenu(); updateMiniTotals();
-  if(document.getElementById("cartModal").classList.contains("open")) renderCart();
-  if(document.getElementById("waiterModal").classList.contains("open")) renderWaiterStats();
-  if(document.getElementById("managerModal").classList.contains("open")) renderManager();
+  try{ renderWaiters(); renderCatTabs(); renderMenu(); updateMiniTotals(); }catch(e){}
+  if(document.getElementById("cartModal").classList.contains("open")){ try{ renderCart(); }catch(e){} }
+  if(document.getElementById("waiterModal").classList.contains("open")){ try{ renderWaiterStats(); }catch(e){} }
+  if(document.getElementById("managerModal").classList.contains("open")){ try{ renderManager(); }catch(e){} }
   if(document.getElementById("editorModal").classList.contains("open")){
-    renderEditorMenu(); renderEditorWaiters(); updateNewItemCatOptions(); updateShareLinkUI();
+    try{ renderEditorMenu(); renderEditorWaiters(); updateNewItemCatOptions(); updateShareLinkUI(); }catch(e){}
   }
 }
 
 // ================= ОФИЦИАНТЫ =================
 function renderWaiters(){
-  const bar=document.getElementById("waitersBar"); bar.innerHTML="";
-  waiters.forEach(w=>{
+  const bar=document.getElementById("waitersBar"); if(!bar)return;
+  bar.innerHTML="";
+  (waiters||[]).forEach(w=>{
+    if(!w||!w.id)return;
     const chip=document.createElement("div");
     chip.className="waiter-chip"+(w.id===activeWaiterId?" active":"");
-    chip.innerHTML=`<span class="dot"></span>${w.name}`;
+    chip.innerHTML=`<span class="dot"></span>${w.name||"Официант"}`;
     let timer=null,longPressed=false;
     const start=()=>{ longPressed=false; timer=setTimeout(()=>{ longPressed=true; openWaiterStats(w.id); },550); };
     const end=()=>{ clearTimeout(timer); if(!longPressed){ activeWaiterId=w.id; saveStorage(); renderWaiters(); updateMiniTotals(); } };
@@ -872,7 +889,7 @@ function renderWaiters(){
 function setDept(dept,btn){
   currentDeptFilter=dept; currentCatFilter="all";
   document.querySelectorAll(".dept-tab").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
+  if(btn) btn.classList.add("active");
   renderCatTabs(); renderMenu();
 }
 function setCatFilter(cat){ currentCatFilter=cat; renderCatTabs(); renderMenu(); }
@@ -885,22 +902,20 @@ function renderCatTabs(){
   let cats=[];
   if(currentDeptFilter==="all"){
     const all=getAllCategories();
-    cats=[
-      ...all.kitchen.map(c=>({c,d:"kitchen"})),
-      ...all.bar.map(c=>({c,d:"bar"})),
-      ...all.hookah.map(c=>({c,d:"hookah"}))
-    ];
+    cats=[...all.kitchen.map(c=>({c,d:"kitchen"})),...all.bar.map(c=>({c,d:"bar"})),...all.hookah.map(c=>({c,d:"hookah"}))];
   } else {
     cats=getCategoriesForDept(currentDeptFilter).map(c=>({c,d:currentDeptFilter}));
   }
   const withItems=cats.filter(x=>menu.some(m=>m.dept===x.d&&m.cat===x.c));
   const allBtn=document.createElement("button");
+  allBtn.type="button";
   allBtn.className="cat-tab"+(currentCatFilter==="all"?" active":"");
   allBtn.textContent="Все категории";
   allBtn.onclick=()=>setCatFilter("all");
   bar.appendChild(allBtn);
   withItems.forEach(x=>{
     const btn=document.createElement("button");
+    btn.type="button";
     btn.className="cat-tab"+(currentCatFilter===x.c?" active":"");
     btn.textContent=deptIcon(x.d)+" "+x.c;
     btn.onclick=()=>setCatFilter(x.c);
@@ -913,12 +928,13 @@ function itemMatchesSearch(item,words){
   return words.every(w=>hay.includes(w));
 }
 function renderMenu(){
-  const list=document.getElementById("menuList");
+  const list=document.getElementById("menuList"); if(!list)return;
   const q=document.getElementById("searchInput").value.toLowerCase().trim();
   const words=q.split(/\s+/).filter(Boolean);
   list.innerHTML="";
   const effectiveCat=words.length>0?"all":currentCatFilter;
-  const filtered=menu.filter(item=>{
+  const filtered=(menu||[]).filter(item=>{
+    if(!item)return false;
     if(currentDeptFilter!=="all"&&item.dept!==currentDeptFilter)return false;
     if(effectiveCat!=="all"&&item.cat!==effectiveCat)return false;
     if(!itemMatchesSearch(item,words))return false;
@@ -953,7 +969,7 @@ function renderMenu(){
         </div>
         <div class="item-right">
           <span class="item-price">${item.price>0?item.price+" ₽":"— ₽"}</span>
-          <button class="add-btn" onclick="addToCart(${item.id})">+</button>
+          <button type="button" class="add-btn" onclick="addToCart(${item.id})">+</button>
         </div>`;
       list.appendChild(div);
     });
@@ -962,7 +978,7 @@ function renderMenu(){
 
 // ================= КОРЗИНА =================
 function addToCart(id){
-  const item=menu.find(m=>m.id===id); if(!item)return;
+  const item=(menu||[]).find(m=>m.id===id); if(!item)return;
   if(!item.price||item.price<=0){ alert("У этой позиции не указана цена. Отредактируйте в ⚙️ Меню."); return; }
   const ex=cart.find(c=>c.id===id);
   if(ex) ex.qty+=1;
@@ -977,7 +993,7 @@ function updateMiniTotals(){
   document.getElementById("miniHookah").textContent=h;
   document.getElementById("miniTotal").textContent=total;
   document.getElementById("cartCount").textContent=count;
-  const w=waiters.find(x=>x.id===activeWaiterId);
+  const w=(waiters||[]).find(x=>x.id===activeWaiterId);
   document.getElementById("cartWaiterLabel").textContent=w?`(${w.name})`:"(не выбран)";
 }
 function openCart(){
@@ -986,7 +1002,8 @@ function openCart(){
   document.getElementById("cartModal").classList.add("open");
 }
 function renderCart(){
-  const body=document.getElementById("cartBody"); body.innerHTML="";
+  const body=document.getElementById("cartBody"); if(!body)return;
+  body.innerHTML="";
   if(cart.length===0) body.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Заказ пуст. Добавьте блюда из меню.</p>';
   cart.forEach((c,idx)=>{
     const s=c.price*c.qty;
@@ -1000,10 +1017,10 @@ function renderCart(){
           <div style="font-size:12px;color:var(--muted)">${c.price} ₽ × ${c.qty} = <b>${s} ₽</b></div>
         </div>
         <div class="qty-ctrl">
-          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <button type="button" class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
           <span>${c.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
-          <button class="qty-btn" style="background:var(--red)" onclick="removeCart(${idx})">✕</button>
+          <button type="button" class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+          <button type="button" class="qty-btn" style="background:var(--red)" onclick="removeCart(${idx})">✕</button>
         </div>
       </div>
       <input class="comment-input" placeholder="Комментарий (без лука, острое и т.д.)" value="${(c.comment||"").replace(/"/g,"&quot;")}" oninput="setComment(${idx},this.value)">`;
@@ -1023,7 +1040,7 @@ async function saveOrder(){
   if(cart.length===0){ alert("Добавьте хотя бы одну позицию!"); return; }
   if(!activeWaiterId){ alert("Выберите официанта!"); return; }
   if(syncUrl){ setSyncStatus("⏳ Сверяем с облаком...","#f59e0b"); await pullCloud(false); }
-  const waiter=waiters.find(w=>w.id===activeWaiterId);
+  const waiter=(waiters||[]).find(w=>w.id===activeWaiterId);
   const {k,b,h,total}=calcItems(cart);
   const now=new Date();
   const order={
@@ -1035,13 +1052,8 @@ async function saveOrder(){
     updatedAt:now.getTime(),
     timestamp:now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}),
     items:JSON.parse(JSON.stringify(cart)),
-    kitchenTotal:k,
-    barTotal:b,
-    hookahTotal:h,
-    total:total,
-    deleted:false,
-    paid:false,
-    paidAt:""
+    kitchenTotal:k, barTotal:b, hookahTotal:h, total:total,
+    deleted:false, paid:false, paidAt:""
   };
   orders.push(order);
   saveStorage();
@@ -1053,28 +1065,33 @@ async function saveOrder(){
 // ================= ОПЛАТА / УДАЛЕНИЕ =================
 async function togglePaidOrder(orderId, paid){
   if(syncUrl) await pullCloud(false);
-  const o=orders.find(x=>x.id===orderId); if(!o)return;
+  const o=(orders||[]).find(x=>x&&x.id===orderId); if(!o)return;
   o.paid=paid;
   o.paidAt=paid ? new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) : "";
   o.updatedAt=Date.now();
   saveStorage();
   if(syncUrl) await pushCloud();
-  renderWaiterStats(); renderManager();
+  try{ renderWaiterStats(); }catch(e){}
+  try{ renderManager(); }catch(e){}
 }
 async function toggleDeleteOrder(orderId, deleted){
   if(syncUrl) await pullCloud(false);
-  const o=orders.find(x=>x.id===orderId); if(!o)return;
+  const o=(orders||[]).find(x=>x&&x.id===orderId); if(!o)return;
   o.deleted=deleted;
   o.updatedAt=Date.now();
   saveStorage();
   if(syncUrl) await pushCloud();
-  renderWaiterStats(); renderManager();
+  try{ renderWaiterStats(); }catch(e){}
+  try{ renderManager(); }catch(e){}
 }
 
 // ================= КАРТОЧКА ЗАКАЗА =================
 function buildOrderCardHTML(o, showWaiter, allowPayBtn){
   const del=!!o.deleted, paid=!!o.paid;
-  const h=o.hookahTotal||0;
+  const kt=Number(o.kitchenTotal)||0, bt=Number(o.barTotal)||0, ht=Number(o.hookahTotal)||0;
+  const tot=Number(o.total)||(kt+bt+ht);
+  const items=Array.isArray(o.items)?o.items:[];
+
   let cls="order-card";
   if(del) cls+=" order-deleted";
   else if(paid) cls+=" order-paid";
@@ -1087,27 +1104,29 @@ function buildOrderCardHTML(o, showWaiter, allowPayBtn){
 
   const payBtns = allowPayBtn && !del ? (
     paid
-      ? `<button class="btn-mini" onclick="togglePaidOrder('${o.id}',false)">↩️ Снять оплату</button>`
-      : `<button class="btn-mini btn-mini-green" onclick="togglePaidOrder('${o.id}',true)">✅ Отметить оплату</button>`
+      ? `<button type="button" class="btn-mini" onclick="togglePaidOrder('${o.id}',false)">↩️ Снять оплату</button>`
+      : `<button type="button" class="btn-mini btn-mini-green" onclick="togglePaidOrder('${o.id}',true)">✅ Отметить оплату</button>`
   ) : "";
+
+  const itemsHtml = items.map(i=>{
+    if(!i)return "";
+    const ic = i.dept==="hookah"?"💨 ":i.dept==="bar"?"🍹 ":"🍳 ";
+    const qty=Number(i.qty)||0, price=Number(i.price)||0;
+    return `• ${ic}${i.name||"Позиция"} ×${qty} = ${price*qty}₽ ${i.comment?`<i style="color:var(--accent)">[${i.comment}]</i>`:""}`;
+  }).join("<br>");
 
   return `
     <div class="${cls}">
       <div class="order-meta">
-        <span>${formatDateRu(o.date)} в ${o.timestamp}${showWaiter?" • <b>"+o.waiterName+"</b>":""} • Итого: <b>${o.total} ₽</b> (К ${o.kitchenTotal} / Б ${o.barTotal} / Кал ${h})</span>
+        <span>${formatDateRu(o.date)} в ${o.timestamp||"00:00"}${showWaiter?" • <b>"+(o.waiterName||"Неизвестно")+"</b>":""} • Итого: <b>${tot} ₽</b> (К ${kt} / Б ${bt} / Кал ${ht})</span>
         ${badge}
       </div>
-      <div class="order-body-text">
-        ${o.items.map(i=>{
-          const ic = i.dept==="hookah"?"💨 ":i.dept==="bar"?"🍹 ":"🍳 ";
-          return `• ${ic}${i.name} ×${i.qty} = ${i.price*i.qty}₽ ${i.comment?`<i style="color:var(--accent)">[${i.comment}]</i>`:""}`;
-        }).join("<br>")}
-      </div>
+      <div class="order-body-text">${itemsHtml||"<i>Позиции не указаны</i>"}</div>
       <div class="order-actions">
         ${payBtns}
         ${del
-          ? `<button class="btn-mini btn-mini-green" onclick="toggleDeleteOrder('${o.id}',false)">↩️ Вернуть</button>`
-          : `<button class="btn-mini btn-mini-red" onclick="toggleDeleteOrder('${o.id}',true)">🗑 Удалить</button>`
+          ? `<button type="button" class="btn-mini btn-mini-green" onclick="toggleDeleteOrder('${o.id}',false)">↩️ Вернуть</button>`
+          : `<button type="button" class="btn-mini btn-mini-red" onclick="toggleDeleteOrder('${o.id}',true)">🗑 Удалить</button>`
         }
       </div>
     </div>`;
@@ -1116,7 +1135,7 @@ function buildOrderCardHTML(o, showWaiter, allowPayBtn){
 // ================= СТАТИСТИКА ОФИЦИАНТА =================
 function openWaiterStats(waiterId){
   currentStatsWaiterId=waiterId;
-  const w=waiters.find(x=>x.id===waiterId);
+  const w=(waiters||[]).find(x=>x.id===waiterId);
   document.getElementById("waiterModalTitle").textContent="👤 "+(w?w.name:"Официант")+" — статистика";
   document.getElementById("waiterDate").value=getBusinessDate();
   renderWaiterStats();
@@ -1125,13 +1144,13 @@ function openWaiterStats(waiterId){
 function renderWaiterStats(){
   if(!currentStatsWaiterId)return;
   const date=document.getElementById("waiterDate").value||getBusinessDate();
-  const list=orders.filter(o=>o.waiterId===currentStatsWaiterId&&o.date===date);
+  const list=(orders||[]).filter(o=>o&&o.waiterId===currentStatsWaiterId&&o.date===date);
   let k=0,b=0,h=0,uk=0,ub=0,uh=0;
   list.forEach(o=>{
     if(o.deleted)return;
-    const oh=o.hookahTotal||0;
-    if(o.paid){ k+=o.kitchenTotal; b+=o.barTotal; h+=oh; }
-    else { uk+=o.kitchenTotal; ub+=o.barTotal; uh+=oh; }
+    const oh=Number(o.hookahTotal)||0;
+    if(o.paid){ k+=Number(o.kitchenTotal)||0; b+=Number(o.barTotal)||0; h+=oh; }
+    else { uk+=Number(o.kitchenTotal)||0; ub+=Number(o.barTotal)||0; uh+=oh; }
   });
   document.getElementById("wsKitchen").textContent=k+" ₽";
   document.getElementById("wsBar").textContent=b+" ₽";
@@ -1150,14 +1169,14 @@ function renderWaiterStats(){
     cont.appendChild(d.firstElementChild);
   });
 
-  const wOrders=orders.filter(o=>o.waiterId===currentStatsWaiterId);
+  const wOrders=(orders||[]).filter(o=>o&&o.waiterId===currentStatsWaiterId);
   const byDay={};
   wOrders.forEach(o=>{
     if(!byDay[o.date])byDay[o.date]={k:0,b:0,h:0,pending:0};
     if(!o.deleted){
-      const oh=o.hookahTotal||0;
-      if(o.paid){ byDay[o.date].k+=o.kitchenTotal; byDay[o.date].b+=o.barTotal; byDay[o.date].h+=oh; }
-      else byDay[o.date].pending+=o.total;
+      const oh=Number(o.hookahTotal)||0;
+      if(o.paid){ byDay[o.date].k+=Number(o.kitchenTotal)||0; byDay[o.date].b+=Number(o.barTotal)||0; byDay[o.date].h+=oh; }
+      else byDay[o.date].pending+=Number(o.total)||0;
     }
   });
   const daysEl=document.getElementById("waiterDaysList"); daysEl.innerHTML="";
@@ -1181,13 +1200,13 @@ function openManager(){
 }
 function renderManager(){
   const date=document.getElementById("managerDate").value||getBusinessDate();
-  const list=orders.filter(o=>o.date===date);
+  const list=(orders||[]).filter(o=>o&&o.date===date);
   let k=0,b=0,h=0,uk=0,ub=0,uh=0;
   list.forEach(o=>{
     if(o.deleted)return;
-    const oh=o.hookahTotal||0;
-    if(o.paid){ k+=o.kitchenTotal; b+=o.barTotal; h+=oh; }
-    else { uk+=o.kitchenTotal; ub+=o.barTotal; uh+=oh; }
+    const oh=Number(o.hookahTotal)||0;
+    if(o.paid){ k+=Number(o.kitchenTotal)||0; b+=Number(o.barTotal)||0; h+=oh; }
+    else { uk+=Number(o.kitchenTotal)||0; ub+=Number(o.barTotal)||0; uh+=oh; }
   });
   document.getElementById("mgKitchen").textContent=k+" ₽";
   document.getElementById("mgBar").textContent=b+" ₽";
@@ -1199,16 +1218,16 @@ function renderManager(){
   document.getElementById("mgUnpaidTotal").textContent=(uk+ub+uh)+" ₽";
 
   const byW=document.getElementById("managerByWaiter"); byW.innerHTML="";
-  waiters.forEach(w=>{
+  (waiters||[]).forEach(w=>{
     const wo=list.filter(o=>o.waiterId===w.id);
     if(wo.length===0)return;
     const active=wo.filter(o=>!o.deleted);
     const paidList=active.filter(o=>o.paid);
     const unpaidList=active.filter(o=>!o.paid);
-    const wk=paidList.reduce((s,o)=>s+o.kitchenTotal,0);
-    const wb=paidList.reduce((s,o)=>s+o.barTotal,0);
-    const wh=paidList.reduce((s,o)=>s+(o.hookahTotal||0),0);
-    const unpaidSum=unpaidList.reduce((s,o)=>s+o.total,0);
+    const wk=paidList.reduce((s,o)=>s+(Number(o.kitchenTotal)||0),0);
+    const wb=paidList.reduce((s,o)=>s+(Number(o.barTotal)||0),0);
+    const wh=paidList.reduce((s,o)=>s+(Number(o.hookahTotal)||0),0);
+    const unpaidSum=unpaidList.reduce((s,o)=>s+(Number(o.total)||0),0);
     const div=document.createElement("div");
     div.className="order-card";
     div.innerHTML=`<b>${w.name}</b>: Оплачено — К ${wk} ₽ | Б ${wb} ₽ | Кал ${wh} ₽ | <span style="color:var(--green)">Всего ${wk+wb+wh} ₽</span> (чек: ${paidList.length})${unpaidList.length?` • <span style="color:var(--accent)">⏳ Ожидает: ${unpaidSum} ₽ (${unpaidList.length})</span>`:""}${wo.length>active.length?` • удалено: ${wo.length-active.length}`:""}`;
@@ -1224,16 +1243,15 @@ function renderManager(){
   });
 
   const byDay={};
-  orders.forEach(o=>{
+  (orders||[]).forEach(o=>{
     if(!byDay[o.date])byDay[o.date]={k:0,b:0,h:0,paidCount:0,pending:0,deleted:0};
     if(o.deleted) byDay[o.date].deleted++;
     else if(o.paid){
-      byDay[o.date].k+=o.kitchenTotal;
-      byDay[o.date].b+=o.barTotal;
-      byDay[o.date].h+=(o.hookahTotal||0);
+      byDay[o.date].k+=Number(o.kitchenTotal)||0;
+      byDay[o.date].b+=Number(o.barTotal)||0;
+      byDay[o.date].h+=Number(o.hookahTotal)||0;
       byDay[o.date].paidCount++;
-    }
-    else byDay[o.date].pending+=o.total;
+    } else byDay[o.date].pending+=Number(o.total)||0;
   });
   const allDaysEl=document.getElementById("managerAllDays"); allDaysEl.innerHTML="";
   const dates=Object.keys(byDay).sort().reverse();
@@ -1279,7 +1297,8 @@ function toggleNewCatInput(){
   document.getElementById("newCatCustomRow").style.display=sel.value==="__NEW__"?"flex":"none";
 }
 function renderEditorMenu(){
-  const c=document.getElementById("editorMenuList"); c.innerHTML="";
+  const c=document.getElementById("editorMenuList"); if(!c)return;
+  c.innerHTML="";
   const all=getAllCategories();
   const groups=[];
   ["kitchen","bar","hookah"].forEach(dept=>{
@@ -1312,7 +1331,7 @@ function renderEditorMenu(){
         <div class="editor-row1">
           <input value="${(it.name||"").replace(/"/g,"&quot;")}" onchange="updateMenuItem(${idx},'name',this.value)">
           <input type="number" value="${it.price}" onchange="updateMenuItem(${idx},'price',Number(this.value))">
-          <button class="qty-btn" style="background:var(--red)" onclick="deleteMenuItem(${idx})">✕</button>
+          <button type="button" class="qty-btn" style="background:var(--red)" onclick="deleteMenuItem(${idx})">✕</button>
         </div>
         <div class="editor-row2">
           <select onchange="changeItemDept(${idx},this.value)">${deptOpts}</select>
@@ -1375,14 +1394,15 @@ async function createEmptyCategory(){
   alert("Категория «"+name+"» создана в отделе "+deptLabel(dept)+"!");
 }
 function renderEditorWaiters(){
-  const c=document.getElementById("editorWaitersList"); c.innerHTML="";
-  waiters.forEach((w,idx)=>{
+  const c=document.getElementById("editorWaitersList"); if(!c)return;
+  c.innerHTML="";
+  (waiters||[]).forEach((w,idx)=>{
     const div=document.createElement("div");
     div.className="editor-item";
     div.style.gridTemplateColumns="1fr 32px";
     div.innerHTML=`
       <input value="${(w.name||"").replace(/"/g,"&quot;")}" onchange="updateWaiterName(${idx},this.value)">
-      <button class="qty-btn" style="background:var(--red)" onclick="deleteWaiter(${idx})">✕</button>`;
+      <button type="button" class="qty-btn" style="background:var(--red)" onclick="deleteWaiter(${idx})">✕</button>`;
     c.appendChild(div);
   });
 }
@@ -1454,6 +1474,7 @@ function closeModal(id){ document.getElementById(id).classList.remove("open"); }
     syncUrl=normalizeSyncUrl(decodeURIComponent(syncParam));
     localStorage.setItem("krisha_sync_url",syncUrl);
   }
+  migrateData();
   renderWaiters(); renderCatTabs(); renderMenu(); updateMiniTotals(); updateShareLinkUI();
   if(syncUrl){
     setSyncStatus("⏳ Подключение к общей базе...","#f59e0b");
